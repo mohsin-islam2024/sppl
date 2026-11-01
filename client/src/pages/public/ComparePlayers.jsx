@@ -62,7 +62,7 @@ export default function ComparePlayers() {
             action={
               <Link
                 to="/players"
-                className="rounded-pill bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+                className="rounded-pill bg-brand-sheen shadow-glow-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98]"
               >
                 {t('nav.players')}
               </Link>
@@ -281,6 +281,6 @@ function CompareValue({ row, entry, players }) {
   const isBest = Number(raw) === Number(best);
 
   return (
-    <span className={isBest ? 'font-bold text-gold' : 'text-content-primary'}>{display}</span>
+    <span className={isBest ? 'font-bold text-gold-dark dark:text-gold-light' : 'text-content-primary'}>{display}</span>
   );
 }

@@ -66,10 +66,14 @@ export default function ConfirmDialog({
       ref={dialogRef}
       aria-labelledby="confirm-title"
       aria-describedby="confirm-message"
-      className="w-[min(28rem,calc(100vw-2rem))] rounded-card border border-surface-border bg-surface-raised p-0 text-content-primary shadow-raised backdrop:bg-navy-950/70"
+      className="w-[min(28rem,calc(100vw-2rem))] rounded-card border border-surface-border bg-surface-raised p-0 text-content-primary shadow-raised backdrop:bg-navy-950/70 backdrop:backdrop-blur-sm"
     >
-      <div className="p-5">
-        <h2 id="confirm-title" className="font-display text-base font-bold">
+      <div className="relative p-5">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-x-0 top-0 h-1 ${tone === 'danger' ? 'bg-live' : 'bg-brand-sheen'}`}
+        />
+        <h2 id="confirm-title" className="mt-1 font-display text-lg font-extrabold">
           {title ?? t('admin.confirmTitle')}
         </h2>
 

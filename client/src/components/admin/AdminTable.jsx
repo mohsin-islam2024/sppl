@@ -114,14 +114,14 @@ export function RowAction({ onClick, children, tone = 'default', type = 'button'
     tone === 'danger'
       ? 'text-live hover:bg-live/10'
       : tone === 'primary'
-        ? 'text-brand-light hover:bg-brand/10'
+        ? 'text-brand-dark hover:bg-brand/10 dark:text-brand-light'
         : 'text-content-secondary hover:bg-surface-sunken';
 
   return (
     <button
       type={type}
       onClick={onClick}
-      className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${toneClass}`}
+      className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition active:scale-95 ${toneClass}`}
       {...props}
     >
       {children}
@@ -134,7 +134,7 @@ export function PrimaryButton({ children, className = '', ...props }) {
   return (
     <button
       type="button"
-      className={`rounded-pill bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`rounded-pill bg-brand-sheen px-5 py-2.5 text-sm font-semibold text-white shadow-glow-brand transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
       {...props}
     >
       {children}

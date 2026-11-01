@@ -6,6 +6,7 @@ import AdminLayout from '../components/layout/AdminLayout.jsx';
 import ProtectedRoute, { RoleRoute } from './ProtectedRoute.jsx';
 import PageLoader from '../components/common/PageLoader.jsx';
 import ErrorBoundary from '../components/common/ErrorBoundary.jsx';
+import ScrollToTop from '../components/common/ScrollToTop.jsx';
 import { ROLES } from '@sppl/shared/constants/roles.js';
 
 /**
@@ -64,6 +65,7 @@ const AnnouncementManager = lazy(() => import('../pages/admin/AnnouncementManage
 export default function AppRoutes() {
   return (
     <ErrorBoundary>
+      <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Public site */}

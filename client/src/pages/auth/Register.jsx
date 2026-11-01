@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import useAuth from '../../hooks/useAuth.js';
 import SEO from '../../components/common/SEO.jsx';
+import LogoBadge from '../../components/common/LogoBadge.jsx';
 import logo from '/logos/sppl-logo.png';
 
 const fieldClass =
@@ -116,7 +117,7 @@ export default function Register() {
             <button
               type="button"
               onClick={() => navigate('/', { replace: true })}
-              className="mt-6 w-full rounded-pill bg-brand py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+              className="mt-6 w-full rounded-pill bg-brand-sheen shadow-glow-brand py-3 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98]"
             >
               {t('nav.home')}
             </button>
@@ -133,13 +134,17 @@ export default function Register() {
       <div className="container-page flex min-h-[75vh] items-center justify-center py-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex flex-col items-center text-center">
-            <img src={logo} alt="" width={64} height={64} className="h-16 w-16 object-contain" />
+            <span className="relative">
+              <span aria-hidden="true" className="absolute inset-0 rounded-full bg-gold/25 blur-xl" />
+              <LogoBadge src={logo} size={72} className="relative" />
+            </span>
             <h1 className="mt-4 font-display text-2xl font-extrabold text-content-primary">
               {t('auth.registerTitle')}
             </h1>
           </div>
 
-          <div className="card p-6 sm:p-7">
+          <div className="card relative overflow-hidden p-6 sm:p-7">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
             {formError && (
               <div
                 role="alert"
@@ -216,7 +221,7 @@ export default function Register() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-pill bg-brand py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+                className="w-full rounded-pill bg-brand-sheen shadow-glow-brand py-3 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
               >
                 {isSubmitting ? t('common.loading') : t('nav.register')}
               </button>
@@ -240,7 +245,7 @@ export default function Register() {
 
           <p className="mt-6 text-center text-sm text-content-muted">
             {t('auth.hasAccount')}{' '}
-            <Link to="/login" className="font-semibold text-brand-light hover:underline">
+            <Link to="/login" className="font-semibold text-brand-dark dark:text-brand-light hover:underline">
               {t('nav.login')}
             </Link>
           </p>

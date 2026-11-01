@@ -125,7 +125,7 @@ export default function PlayerDetail() {
                   aria-pressed={active}
                   className={`rounded-pill border px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'border-brand bg-brand/15 text-brand-light'
+                      ? 'border-brand bg-brand/15 text-brand-dark dark:text-brand-light'
                       : 'border-surface-border text-content-secondary hover:bg-surface-sunken'
                   }`}
                 >
@@ -137,7 +137,7 @@ export default function PlayerDetail() {
         )}
 
         {noRecord && (
-          <p role="status" className="rounded-lg bg-gold/10 px-4 py-3 text-sm font-semibold text-gold-dark">
+          <p role="status" className="rounded-lg bg-gold/10 px-4 py-3 text-sm font-semibold text-gold-dark dark:text-gold-light">
             {t('player.noRecordInSeason', {
               player: player.jerseyName || player.fullName,
               season: `${noRecord.season?.shortName ?? ''} ${toBengaliDigits(noRecord.season?.seasonNo)} · ${toBengaliDigits(noRecord.season?.year)}`,
@@ -145,18 +145,30 @@ export default function PlayerDetail() {
           </p>
         )}
 
-        <section className="card flex flex-wrap items-center gap-5 p-5">
+        <section className="card relative flex flex-wrap items-center gap-6 overflow-hidden p-6">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div
+              className="absolute -left-12 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full opacity-25 blur-3xl"
+              style={{ backgroundColor: team?.themeColor || '#1e6fd9' }}
+            />
+            <div
+              className="absolute inset-x-0 top-0 h-1"
+              style={{ backgroundColor: team?.themeColor || '#1e6fd9' }}
+            />
+          </div>
+
           {player.photoUrl ? (
             <img
               src={player.photoUrl}
               alt={player.fullName}
-              width={96}
-              height={96}
-              className="h-24 w-24 rounded-full object-cover"
+              width={112}
+              height={112}
+              className="relative h-28 w-28 rounded-full object-cover object-top"
+              style={{ boxShadow: `0 0 0 3px ${team?.themeColor || '#1e6fd9'}` }}
             />
           ) : (
             <span
-              className="flex h-24 w-24 items-center justify-center rounded-full font-display text-2xl font-bold text-white"
+              className="relative flex h-28 w-28 items-center justify-center rounded-full font-display text-3xl font-bold text-white"
               style={{ backgroundColor: team?.themeColor || '#1e6fd9' }}
               aria-hidden="true"
             >
@@ -164,24 +176,28 @@ export default function PlayerDetail() {
             </span>
           )}
 
-          <div className="min-w-0">
+          <div className="relative min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-xl font-bold text-content-primary">
+              <h2 className="font-display text-2xl font-extrabold text-content-primary">
                 {player.fullName}
               </h2>
-              {player.isCaptain && <span className="badge bg-gold/20 text-gold-dark">C</span>}
+              {player.isCaptain && (
+                <span className="badge bg-gold/20 text-gold-dark dark:text-gold-light">C</span>
+              )}
               {player.isViceCaptain && (
-                <span className="badge bg-brand/15 text-brand-light">VC</span>
+                <span className="badge bg-brand/15 text-brand-dark dark:text-brand-light">VC</span>
               )}
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-content-secondary">
-              <span className="tabular font-semibold">#{toBengaliDigits(player.jerseyNo)}</span>
+              <span className="tabular font-display text-lg font-extrabold text-gradient-gold">
+                #{toBengaliDigits(player.jerseyNo)}
+              </span>
               <span>{t(`player.${roleKey(player.role)}`)}</span>
               {team && (
                 <Link
                   to={`/teams/${team.slug}`}
-                  className="font-medium text-brand-light hover:underline"
+                  className="font-medium text-brand-dark hover:underline dark:text-brand-light"
                 >
                   {team.name}
                 </Link>
@@ -200,11 +216,11 @@ export default function PlayerDetail() {
           <section aria-labelledby="batting-heading">
             <h2
               id="batting-heading"
-              className="mb-3 font-display text-lg font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('player.batting')}
             </h2>
-            <div className="card grid grid-cols-2 gap-y-5 p-5 sm:grid-cols-4">
+            <div className="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
               <Stat label={t('player.matches')} value={career.matches} />
               <Stat label={t('player.innings')} value={career.innings} />
               <Stat label={t('player.runs')} value={career.runs} highlight />
@@ -233,11 +249,11 @@ export default function PlayerDetail() {
           <section aria-labelledby="bowling-heading">
             <h2
               id="bowling-heading"
-              className="mb-3 font-display text-lg font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('player.bowling')}
             </h2>
-            <div className="card grid grid-cols-2 gap-y-5 p-5 sm:grid-cols-4">
+            <div className="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
               <Stat
                 label={t('player.overs')}
                 value={toBengaliDigits(formatOversFigure(career.ballsBowled))}
@@ -258,11 +274,11 @@ export default function PlayerDetail() {
           <section aria-labelledby="fielding-heading">
             <h2
               id="fielding-heading"
-              className="mb-3 font-display text-lg font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('player.fielding')}
             </h2>
-            <div className="card grid grid-cols-2 gap-y-5 p-5 sm:grid-cols-4">
+            <div className="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
               <Stat label={t('player.catches')} value={career.catches} />
               <Stat label={t('player.runOuts')} value={career.runOuts} />
               <Stat label={t('player.stumpings')} value={career.stumpings} />
@@ -289,7 +305,7 @@ export default function PlayerDetail() {
           <section aria-labelledby="career-heading">
             <h2
               id="career-heading"
-              className="mb-3 font-display text-lg font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('player.careerTotals')}
             </h2>
@@ -297,7 +313,7 @@ export default function PlayerDetail() {
               {t('player.careerSeasons', { count: toBengaliDigits(careerTotals.seasons) })}
             </p>
 
-            <div className="card grid grid-cols-2 gap-y-5 p-5 sm:grid-cols-4">
+            <div className="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
               <Stat label={t('player.matches')} value={careerTotals.matches} />
               <Stat label={t('player.runs')} value={careerTotals.runs} highlight />
               <Stat
@@ -353,10 +369,10 @@ export default function PlayerDetail() {
         </section>
 
         <div className="flex flex-wrap justify-center gap-4 text-sm font-semibold">
-          <Link to="/players" className="text-brand-light hover:underline">
+          <Link to="/players" className="text-brand-dark hover:underline dark:text-brand-light">
             ← {t('nav.players')}
           </Link>
-          <Link to={`/compare?ids=${id}`} className="text-brand-light hover:underline">
+          <Link to={`/compare?ids=${id}`} className="text-brand-dark hover:underline dark:text-brand-light">
             {t('player.compare')} →
           </Link>
         </div>
@@ -368,13 +384,13 @@ export default function PlayerDetail() {
 /** One labelled figure. */
 function Stat({ label, value, highlight = false }) {
   return (
-    <div>
+    <div className={`rounded-lg px-3 py-2.5 ${highlight ? 'bg-gold/10' : 'bg-surface-sunken/50'}`}>
       <dt className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
         {label}
       </dt>
       <dd
-        className={`tabular mt-0.5 font-display text-lg font-bold ${
-          highlight ? 'text-gold' : 'text-content-primary'
+        className={`tabular mt-0.5 font-display text-xl font-extrabold ${
+          highlight ? 'text-gradient-gold' : 'text-content-primary'
         }`}
       >
         {typeof value === 'number' || typeof value === 'string' ? toBengaliDigits(value) : value}

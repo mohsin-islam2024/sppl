@@ -198,8 +198,9 @@ export default function ManagerShell({
       )}
 
       {formOpen && (
-        <div ref={formRef} className="mt-8 card p-5">
-          <h2 className="font-display text-base font-bold text-content-primary">
+        <div ref={formRef} className="card relative mt-8 overflow-hidden p-5">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
+          <h2 className="section-title text-base sm:text-lg">
             {editing ? `${t('common.edit')}: ${rowName(editing)}` : newLabel}
           </h2>
 
@@ -213,7 +214,7 @@ export default function ManagerShell({
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-pill border border-surface-border px-4 py-2.5 text-sm font-semibold text-content-secondary transition hover:bg-surface-sunken"
+                className="rounded-pill border border-surface-border bg-surface-raised px-5 py-2.5 text-sm font-semibold text-content-secondary transition hover:border-brand/40 hover:text-content-primary"
               >
                 {t('common.cancel')}
               </button>

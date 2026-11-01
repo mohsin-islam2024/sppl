@@ -97,7 +97,7 @@ function PhotoUploader({ season }) {
           type="button"
           disabled={running}
           onClick={() => inputRef.current?.click()}
-          className="rounded-pill bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-light disabled:opacity-60"
+          className="rounded-pill bg-brand-sheen shadow-glow-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
         >
           {running ? t('admin.uploading') : `+ ${t('admin.uploadPhotos')}`}
         </button>
@@ -130,7 +130,7 @@ function PhotoUploader({ season }) {
               <button
                 type="button"
                 onClick={() => setItems([])}
-                className="text-xs font-semibold text-brand-light hover:underline"
+                className="text-xs font-semibold text-brand-dark dark:text-brand-light hover:underline"
               >
                 {t('common.close')}
               </button>

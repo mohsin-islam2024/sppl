@@ -24,20 +24,27 @@
     --content-muted: 100 116 139; /* slate-500 */
     --content-inverse: 248 250 252;
 
+    /* Soft ambient glows painted behind the page top (see body below). */
+    --glow-a: 30 111 217; /* crest blue */
+    --glow-b: 245 180 0; /* trophy gold */
+    --glow-strength: 0.1;
+
     color-scheme: light;
   }
 
   .dark {
     /* Dark mode — the default brand presentation, matching the SPPL crest field */
-    --surface-base: 10 16 32; /* navy-900  */
-    --surface-raised: 20 28 51; /* navy-700  */
-    --surface-sunken: 5 9 26; /* navy-950  */
-    --surface-border: 38 53 92; /* navy-500  */
+    --surface-base: 8 13 28; /* a touch deeper than navy-900 */
+    --surface-raised: 17 25 47; /* between navy-800 and navy-700 */
+    --surface-sunken: 4 8 22; /* near navy-950 */
+    --surface-border: 36 50 88; /* navy-500, slightly softer */
 
     --content-primary: 245 247 250;
     --content-secondary: 203 213 225; /* slate-300 */
     --content-muted: 148 163 184; /* slate-400 */
     --content-inverse: 10 16 32;
+
+    --glow-strength: 0.22;
 
     color-scheme: dark;
   }
@@ -49,9 +56,30 @@
 
   body {
     @apply bg-surface-base text-content-primary font-sans antialiased;
+    /* Two quiet glows (blue top-right, gold top-left) give the page depth without
+       any image. Painted once at the top and not fixed, so scrolling stays smooth
+       on phones. */
+    background-image: radial-gradient(
+        56rem 34rem at 88% -8%,
+        rgb(var(--glow-a) / var(--glow-strength)),
+        transparent 62%
+      ),
+      radial-gradient(
+        44rem 28rem at -8% 4%,
+        rgb(var(--glow-b) / calc(var(--glow-strength) * 0.55)),
+        transparent 60%
+      );
+    background-repeat: no-repeat;
     /* Bangla needs a little more line height to sit comfortably */
     line-height: 1.7;
     min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.01em;
   }
 
   /* Latin text reads better slightly tighter than Bangla */
@@ -95,6 +123,52 @@
 
   .card {
     @apply rounded-card border border-surface-border bg-surface-raised shadow-card;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  /* Opt-in lift for cards that are links. */
+  .card-hover:hover {
+    @apply -translate-y-0.5 border-brand/40 shadow-raised;
+  }
+
+  /* Frosted panel for things that sit over a gradient or image. */
+  .glass {
+    @apply rounded-card border border-white/10 bg-white/5 backdrop-blur-md;
+  }
+
+  /* Light neutral disc behind a team crest. The supplied crests were drawn on mixed
+     backgrounds (one is a grey JPG, one has dark lettering), so a single light plate
+     makes all four read cleanly on the dark theme. */
+  .logo-plate {
+    @apply overflow-hidden bg-[#eaeaea] ring-1 ring-black/10;
+  }
+
+  .eyebrow {
+    @apply text-2xs font-bold uppercase tracking-[0.22em] text-gold;
+  }
+
+  /* Section heading with a short gold bar, used on the home page. */
+  .section-title {
+    @apply relative pl-3 font-display text-xl font-bold text-content-primary sm:text-2xl;
+  }
+
+  .section-title::before {
+    content: "";
+    @apply absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-pill bg-gold-sheen;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-sheen px-6 py-3 text-sm font-semibold text-white shadow-glow-brand transition hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-surface-border bg-surface-raised/70 px-6 py-3 text-sm font-semibold text-content-primary backdrop-blur transition hover:border-brand/50 hover:bg-surface-raised active:scale-[0.98];
+  }
+
+  /* Pulsing red dot for anything live. */
+  .live-dot {
+    @apply inline-block h-2.5 w-2.5 rounded-full bg-live animate-pulse-live;
+    box-shadow: 0 0 0 4px rgb(230 57 70 / 0.18);
   }
 
   .badge {
@@ -106,7 +180,7 @@
   }
 
   .badge-upcoming {
-    @apply badge bg-brand/15 text-brand-light;
+    @apply badge bg-brand/15 text-brand-dark dark:text-brand-light;
   }
 
   .badge-completed {
@@ -119,7 +193,15 @@
   }
 
   .data-table th {
-    @apply sticky top-0 z-10 bg-surface-sunken px-3 py-2 text-left font-semibold text-content-secondary;
+    @apply sticky top-0 z-10 bg-surface-sunken px-3 py-2.5 text-left text-2xs font-semibold uppercase tracking-wider text-content-secondary;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors;
+  }
+
+  .data-table tbody tr:hover td {
+    @apply bg-surface-sunken/50;
   }
 
   .data-table td {
@@ -140,5 +222,21 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gold-sheen bg-clip-text text-transparent;
+  }
+
+  /* Scroll reveal. Components add .reveal; Reveal.jsx adds .is-visible. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }

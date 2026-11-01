@@ -70,16 +70,16 @@ export default function Gallery() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className="group block w-full break-inside-avoid overflow-hidden rounded-card border border-surface-border bg-surface-raised text-left transition hover:border-brand/40"
+                  className="group relative block w-full break-inside-avoid overflow-hidden rounded-card border border-surface-border bg-surface-raised text-left shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-raised"
                 >
                   <img
                     src={item.thumbnailUrl || item.url}
                     alt={captionOf(item) || t('gallery.imageAlt')}
                     loading="lazy"
-                    className="w-full object-cover transition group-hover:scale-[1.02]"
+                    className="w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   {captionOf(item) && (
-                    <span className="block px-3 py-2 text-2xs text-content-muted">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 pb-2.5 pt-10 text-xs font-medium text-white">
                       {captionOf(item)}
                     </span>
                   )}
@@ -132,7 +132,7 @@ function Lightbox({ item, caption, onClose, onPrev, onNext, position, total }) {
       tabIndex={-1}
       onKeyDown={handleKeyDown}
       ref={(node) => node?.focus()}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/95 p-4"
+      className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-navy-950/95 p-4 backdrop-blur-sm"
     >
       <button
         type="button"
@@ -165,11 +165,11 @@ function Lightbox({ item, caption, onClose, onPrev, onNext, position, total }) {
         <img
           src={item.url}
           alt={caption || t('gallery.imageAlt')}
-          className="max-h-[80vh] w-auto rounded-lg object-contain"
+          className="max-h-[80vh] w-auto rounded-xl object-contain shadow-2xl ring-1 ring-white/10"
         />
         <figcaption className="mt-3 text-center text-sm text-white/80">
           {caption}
-          <span className="ml-3 text-white/50">
+          <span className="tabular ml-3 rounded-pill bg-white/10 px-2.5 py-0.5 text-xs text-white/70">
             {t('gallery.position', { current: position, total })}
           </span>
         </figcaption>

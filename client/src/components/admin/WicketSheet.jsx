@@ -124,7 +124,7 @@ export default function WicketSheet({ open, onClose, battingSquad, bowlingSquad,
         </div>
 
         {freeHit && (
-          <p className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3.5 py-2.5 text-xs font-semibold text-gold-dark">
+          <p className="mt-3 rounded-lg border border-gold/40 bg-gold/10 px-3.5 py-2.5 text-xs font-semibold text-gold-dark dark:text-gold-light">
             {t('scoring.freeHitRunOutOnly')}
           </p>
         )}
@@ -221,7 +221,7 @@ export default function WicketSheet({ open, onClose, battingSquad, bowlingSquad,
                   aria-pressed={runsBat === runs}
                   className={`tabular h-11 flex-1 rounded-lg border text-sm font-bold transition ${
                     runsBat === runs
-                      ? 'border-brand bg-brand/10 text-brand-light'
+                      ? 'border-brand bg-brand/10 text-brand-dark dark:text-brand-light'
                       : 'border-surface-border bg-surface-raised text-content-secondary hover:bg-surface-sunken'
                   }`}
                 >

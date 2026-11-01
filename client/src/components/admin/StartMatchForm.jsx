@@ -174,7 +174,7 @@ export default function StartMatchForm({ match, onStart, onDone }) {
                   className={cn(
                     'rounded-xl border px-4 py-3 text-sm font-semibold transition',
                     isChosen
-                      ? 'border-brand bg-brand/10 text-brand-light'
+                      ? 'border-brand bg-brand/10 text-brand-dark dark:text-brand-light'
                       : 'border-surface-border bg-surface-raised text-content-secondary hover:bg-surface-sunken',
                   )}
                 >
@@ -211,7 +211,7 @@ export default function StartMatchForm({ match, onStart, onDone }) {
                       chosen.length >= 9
                         ? 'text-win'
                         : chosen.length >= MIN_PLAYERS
-                          ? 'text-gold-dark'
+                          ? 'text-gold-dark dark:text-gold-light'
                           : 'text-live-light',
                     )}
                   >
@@ -345,7 +345,7 @@ export default function StartMatchForm({ match, onStart, onDone }) {
             type="button"
             onClick={submit}
             disabled={onStart.isPending}
-            className="rounded-pill bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+            className="rounded-pill bg-brand-sheen shadow-glow-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
           >
             {onStart.isPending ? t('common.loading') : t('scoring.startMatch')}
           </button>

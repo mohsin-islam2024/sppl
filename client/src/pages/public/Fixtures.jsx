@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import SEO from '../../components/common/SEO.jsx';
 import PageHeader from '../../components/layout/PageHeader.jsx';
 import MatchCard from '../../components/cricket/MatchCard.jsx';
@@ -80,19 +80,20 @@ export default function Fixtures() {
           {tabs.map((tab) => {
             const isActive = view === tab.key;
             return (
-              <a
+              <Link
                 key={tab.key}
-                href={tabLink(tab.key)}
+                to={tabLink(tab.key)}
                 aria-current={isActive ? 'page' : undefined}
                 className={[
-                  'shrink-0 rounded-pill px-4 py-2 text-sm font-semibold transition',
+                  'inline-flex shrink-0 items-center rounded-pill px-5 py-2 text-sm font-semibold transition',
                   isActive
-                    ? 'bg-brand text-white'
-                    : 'border border-surface-border bg-surface-raised text-content-secondary hover:bg-surface-sunken',
+                    ? 'bg-brand-sheen text-white shadow-glow-brand'
+                    : 'border border-surface-border bg-surface-raised text-content-secondary hover:border-brand/40 hover:text-content-primary',
                 ].join(' ')}
               >
+                {tab.key === 'live' && <span className="live-dot mr-2" aria-hidden="true" />}
                 {tab.label}
-              </a>
+              </Link>
             );
           })}
         </nav>

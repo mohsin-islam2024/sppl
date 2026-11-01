@@ -1,10 +1,11 @@
-import { Outlet, Link, NavLink, useNavigate } from 'react-router-dom';
+import { Outlet, Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import logo from '/logos/sppl-logo.png';
 import useAuth from '../../hooks/useAuth.js';
 import useTheme from '../../hooks/useTheme.js';
 import LanguageToggle from '../common/LanguageToggle.jsx';
+import LogoBadge from '../common/LogoBadge.jsx';
 import ThemeToggle from '../common/ThemeToggle.jsx';
 import PageLoader from '../common/PageLoader.jsx';
 import { useActiveSeason } from '../../hooks/useActiveSeason.js';
@@ -24,6 +25,45 @@ export default function PublicLayout() {
   const { isDark } = useTheme();
   const { season } = useActiveSeason();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // The phone menu is a <details>, which stays open by itself. Close it whenever the
+  // visitor navigates (the key changes on every navigation, including a tap on the
+  // page they are already on), so choosing a link takes the menu out of the way.
+  const menuRef = useRef(null);
+  useEffect(() => {
+    if (menuRef.current) menuRef.current.open = false;
+  }, [location.key]);
+
+  // Also close it on a tap outside the panel or on Escape, which is what people try
+  // when they open the menu and change their mind.
+  useEffect(() => {
+    const closeIfOutside = (event) => {
+      const menu = menuRef.current;
+      if (!menu?.open) return;
+      if (event.type === 'keydown') {
+        if (event.key === 'Escape') menu.open = false;
+        return;
+      }
+      if (!menu.contains(event.target)) menu.open = false;
+    };
+
+    document.addEventListener('pointerdown', closeIfOutside);
+    document.addEventListener('keydown', closeIfOutside);
+    return () => {
+      document.removeEventListener('pointerdown', closeIfOutside);
+      document.removeEventListener('keydown', closeIfOutside);
+    };
+  }, []);
+
+  // The header turns from translucent to solid once the page has scrolled a little.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const navLinks = [
     { to: '/', label: t('nav.home'), end: true },
@@ -40,23 +80,34 @@ export default function PublicLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface-base">
-      <header className="sticky top-0 z-40 border-b border-surface-border bg-surface-base/85 backdrop-blur-md">
+      <header
+        className={[
+          'sticky top-0 z-40 border-b backdrop-blur-xl transition-all duration-300',
+          scrolled
+            ? 'border-surface-border bg-surface-base/90 shadow-raised'
+            : 'border-transparent bg-surface-base/60',
+        ].join(' ')}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-hairline-gold opacity-70"
+        />
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5" aria-label={t('common.appName')}>
-            <img
-              src={logo}
-              alt=""
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-lg object-contain"
-            />
+            <span className="relative flex h-11 w-11 items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-gold/25 blur-lg"
+              />
+              <LogoBadge src={logo} size={44} className="relative" />
+            </span>
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-display text-lg font-extrabold tracking-tight text-content-primary">
                 {t('common.appName')}
               </span>
               {/* Reads the active season rather than a hard-coded year. As written the header
               claimed "Season 1 · 2026" while the page below it was showing Season 2. */}
-              <span className="text-2xs font-medium uppercase tracking-widest text-gold">
+              <span className="text-2xs font-medium uppercase tracking-widest text-gold-dark dark:text-gold-light">
                  {season ? `${season.shortName} ${toBengaliDigits(season.seasonNo)} · ${toBengaliDigits(season.year)}` : 'SPPL'}
               </span>
 
@@ -73,7 +124,7 @@ export default function PublicLayout() {
                   [
                     'rounded-pill px-3.5 py-2 text-sm font-medium transition',
                     isActive
-                      ? 'bg-brand/15 text-brand-light'
+                      ? 'bg-brand/15 text-brand-dark ring-1 ring-brand/30 dark:text-brand-light'
                       : 'text-content-secondary hover:bg-surface-sunken hover:text-content-primary',
                   ].join(' ')
                 }
@@ -92,7 +143,7 @@ export default function PublicLayout() {
                 {isAdmin && (
                   <Link
                     to="/admin"
-                    className="rounded-pill bg-gold px-4 py-2 text-sm font-semibold text-navy-900 transition hover:bg-gold-light"
+                    className="rounded-pill bg-gold-sheen px-4 py-2 text-sm font-semibold text-navy-900 transition hover:brightness-105"
                   >
                     {t('nav.admin')}
                   </Link>
@@ -109,14 +160,14 @@ export default function PublicLayout() {
             ) : (
               <Link
                 to="/login"
-                className="hidden rounded-pill bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark sm:block"
+                className="hidden rounded-pill bg-brand-sheen px-4 py-2 text-sm font-semibold text-white shadow-glow-brand transition hover:brightness-110 sm:block"
               >
                 {t('nav.login')}
               </Link>
             )}
 
             {/* Mobile disclosure */}
-            <details className="relative lg:hidden">
+            <details ref={menuRef} className="relative lg:hidden">
               <summary
                 className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-surface-border text-content-secondary"
                 aria-label="Menu"
@@ -140,7 +191,7 @@ export default function PublicLayout() {
                       [
                         'block rounded-lg px-3 py-2.5 text-sm font-medium',
                         isActive
-                          ? 'bg-brand/15 text-brand-light'
+                          ? 'bg-brand/15 text-brand-dark dark:text-brand-light'
                           : 'text-content-secondary hover:bg-surface-sunken',
                       ].join(' ')
                     }
@@ -154,7 +205,7 @@ export default function PublicLayout() {
                     {isAdmin && (
                       <NavLink
                         to="/admin"
-                        className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-gold"
+                        className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-gold-dark dark:text-gold-light"
                       >
                         {t('nav.admin')}
                       </NavLink>
@@ -170,7 +221,7 @@ export default function PublicLayout() {
                 ) : (
                   <NavLink
                     to="/login"
-                    className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-light"
+                    className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-dark dark:text-brand-light"
                   >
                     {t('nav.login')}
                   </NavLink>
@@ -187,12 +238,16 @@ export default function PublicLayout() {
         </Suspense>
       </main>
 
-      <footer className="border-t border-surface-border bg-surface-sunken">
-        <div className="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <footer className="relative border-t border-surface-border bg-surface-sunken">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-hairline-gold"
+        />
+        <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2">
-              <img src={logo} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
-              <span className="font-display font-bold text-content-primary">
+            <div className="flex items-center gap-2.5">
+              <LogoBadge src={logo} size={40} />
+              <span className="font-display text-lg font-extrabold text-content-primary">
                 {t('common.appName')}
               </span>
             </div>

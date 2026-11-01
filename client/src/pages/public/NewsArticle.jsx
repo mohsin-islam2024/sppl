@@ -38,7 +38,10 @@ export default function NewsArticle() {
       />
 
       <div className="container-page max-w-3xl py-8">
-        <Link to="/news" className="text-sm font-semibold text-brand-light hover:underline">
+        <Link
+          to="/news"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-dark transition hover:gap-2 dark:text-brand-light"
+        >
           ← {t('news.backToNews')}
         </Link>
 
@@ -58,23 +61,24 @@ export default function NewsArticle() {
         ) : article ? (
           <article className="mt-6">
             {article.publishedAt && (
-              <p className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
+              <p className="text-2xs font-bold uppercase tracking-[0.22em] text-gold-dark dark:text-gold-light">
                 {formatDate(article.publishedAt, lang)}
               </p>
             )}
             <h1 className="mt-2 text-balance font-display text-2xl font-extrabold leading-tight text-content-primary sm:text-4xl">
               {pick('title')}
             </h1>
+            <div aria-hidden="true" className="mt-4 h-1 w-16 rounded-pill bg-gold-sheen" />
 
             {article.coverUrl && (
               <img
                 src={article.coverUrl}
                 alt=""
-                className="mt-6 w-full rounded-lg border border-surface-border object-cover"
+                className="mt-6 w-full rounded-card border border-surface-border object-cover shadow-raised"
               />
             )}
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-content-secondary">
+            <div className="mt-8 space-y-5 text-[1.0625rem] leading-8 text-content-secondary">
               {pick('body')
                 .split(/\n{2,}/)
                 .filter(Boolean)
@@ -88,7 +92,7 @@ export default function NewsArticle() {
             {article.tags?.length > 0 && (
               <ul className="mt-8 flex flex-wrap gap-2">
                 {article.tags.map((tag) => (
-                  <li key={tag} className="badge bg-brand/15 text-brand-light">
+                  <li key={tag} className="badge bg-brand/15 text-brand-dark dark:text-brand-light">
                     {tag}
                   </li>
                 ))}

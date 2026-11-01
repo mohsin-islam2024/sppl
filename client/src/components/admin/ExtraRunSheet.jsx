@@ -93,7 +93,7 @@ export default function ExtraRunSheet({ open, kind, onClose, onConfirm }) {
                 aria-pressed={isChosen}
                 className={`tabular h-14 min-w-[64px] flex-1 rounded-xl border font-display text-xl font-extrabold transition ${
                   isChosen
-                    ? 'border-brand bg-brand/10 text-brand-light'
+                    ? 'border-brand bg-brand/10 text-brand-dark dark:text-brand-light'
                     : 'border-surface-border bg-surface-raised text-content-primary hover:bg-surface-sunken'
                 }`}
               >
@@ -116,7 +116,7 @@ export default function ExtraRunSheet({ open, kind, onClose, onConfirm }) {
             type="button"
             disabled={isBye && runs === 0}
             onClick={() => onConfirm(payload)}
-            className="flex-1 rounded-pill bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-dark disabled:opacity-40"
+            className="flex-1 rounded-pill bg-brand-sheen shadow-glow-brand px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-40"
           >
             {t('scoring.recordDelivery')}
           </button>

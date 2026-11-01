@@ -229,7 +229,7 @@ export default function SeasonManager() {
         ) : (
           // Deliberately visible, not blank: an admin must be able to see at a
           // glance which season still has no date.
-          <span className="text-xs font-medium text-gold-dark">{t('admin.noDate')}</span>
+          <span className="text-xs font-medium text-gold-dark dark:text-gold-light">{t('admin.noDate')}</span>
         ),
     },
     {
@@ -281,7 +281,7 @@ export default function SeasonManager() {
               <RowAction onClick={() => openEdit(row)}>{t('common.edit')}</RowAction>
               <Link
                 to={`/admin/teams?season=${row.slug}`}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-light transition hover:bg-brand/10"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-dark dark:text-brand-light transition hover:bg-brand/10"
               >
                 {t('admin.teams')}
               </Link>
@@ -459,7 +459,7 @@ export default function SeasonManager() {
 /** Status pill for a season. */
 function StatusBadge({ status }) {
   const styles = {
-    UPCOMING: 'bg-gold/15 text-gold-dark',
+    UPCOMING: 'bg-gold/15 text-gold-dark dark:text-gold-light',
     ONGOING: 'bg-win/15 text-win',
     COMPLETED: 'bg-content-muted/15 text-content-muted',
   };

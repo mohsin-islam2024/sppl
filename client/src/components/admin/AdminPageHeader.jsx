@@ -18,11 +18,12 @@ export default function AdminPageHeader({ title, description, action = null, sho
     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="font-display text-xl font-bold text-content-primary sm:text-2xl">
+          <span aria-hidden="true" className="h-7 w-1.5 rounded-pill bg-gold-sheen" />
+          <h1 className="font-display text-xl font-extrabold text-content-primary sm:text-3xl">
             {title}
           </h1>
           {season && (
-            <span className="badge bg-brand/15 text-brand-light">
+            <span className="badge bg-brand/15 text-brand-dark dark:text-brand-light">
               {season.shortName} {toBengaliDigits(season.seasonNo)} · {toBengaliDigits(season.year)}
             </span>
           )}

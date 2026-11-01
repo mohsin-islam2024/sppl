@@ -22,12 +22,12 @@ export function MatchCardSkeleton() {
       </div>
       <div className="space-y-3 px-4 py-4">
         <div className="flex items-center gap-3">
-          <Skeleton className="h-8 w-8 rounded-md" />
+          <Skeleton className="h-10 w-10 rounded-full" />
           <Skeleton className="h-4 flex-1" />
           <Skeleton className="h-4 w-16" />
         </div>
         <div className="flex items-center gap-3">
-          <Skeleton className="h-8 w-8 rounded-md" />
+          <Skeleton className="h-10 w-10 rounded-full" />
           <Skeleton className="h-4 flex-1" />
           <Skeleton className="h-4 w-16" />
         </div>
@@ -85,7 +85,7 @@ export function ErrorState({ message, onRetry }) {
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 rounded-pill bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          className="btn-primary mt-4"
         >
           {t('common.retry')}
         </button>

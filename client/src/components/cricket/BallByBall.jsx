@@ -148,7 +148,7 @@ function describeBall(ball) {
   if (!ball) return { label: '?', title: '', className: 'bg-surface-sunken text-content-muted' };
 
   if (ball.isWicket) {
-    return { label: 'W', title: 'Wicket', className: 'bg-live text-white' };
+    return { label: 'W', title: 'Wicket', className: 'bg-live text-white shadow-glow-live' };
   }
 
   if (ball.extraType === 'WIDE') {
@@ -168,11 +168,11 @@ function describeBall(ball) {
   }
 
   if (ball.isBoundarySix || ball.runsBat === 6) {
-    return { label: '6', title: 'Six', className: 'bg-gold text-navy-900' };
+    return { label: '6', title: 'Six', className: 'bg-gold-sheen text-navy-900 shadow-gold' };
   }
 
   if (ball.isBoundaryFour || ball.runsBat === 4) {
-    return { label: '4', title: 'Four', className: 'bg-brand text-white' };
+    return { label: '4', title: 'Four', className: 'bg-brand-sheen text-white shadow-glow-brand' };
   }
 
   if ((ball.runsBat ?? 0) === 0) {

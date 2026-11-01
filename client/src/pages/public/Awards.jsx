@@ -76,25 +76,46 @@ export default function Awards() {
             {awards.map((award) => {
               const player = award.winnerPlayerId;
               const team = award.winnerTeamId;
+              const isChampion = award.type === 'CHAMPION';
 
               return (
                 <article
                   key={award.id}
-                  className={`card flex items-start gap-4 p-4 ${
-                    award.type === 'CHAMPION' ? 'border-gold/40 shadow-gold' : ''
+                  className={`card card-hover relative flex items-start gap-4 overflow-hidden p-5 ${
+                    isChampion
+                      ? 'border-gold/40 bg-gradient-to-br from-gold/15 via-surface-raised to-surface-raised shadow-gold sm:col-span-2 sm:items-center sm:p-7 lg:col-span-3'
+                      : ''
                   }`}
                 >
-                  <span className="text-2xl" aria-hidden="true">
+                  {isChampion && (
+                    <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
+                  )}
+                  <span
+                    className={`flex shrink-0 items-center justify-center rounded-full ${
+                      isChampion
+                        ? 'h-16 w-16 bg-gold-sheen text-4xl shadow-gold'
+                        : 'h-12 w-12 bg-gold/10 text-2xl ring-1 ring-gold/20'
+                    }`}
+                    aria-hidden="true"
+                  >
                     {ICONS[award.type] ?? '🏏'}
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
+                    <p
+                      className={`text-2xs font-bold uppercase tracking-widest ${
+                        isChampion ? 'text-gold-dark dark:text-gold-light' : 'text-content-muted'
+                      }`}
+                    >
                       {AWARD_LABELS[award.type] ?? award.type}
                     </p>
 
                     {team?.name && (
-                      <p className="mt-1 truncate font-display text-base font-bold text-content-primary">
+                      <p
+                        className={`mt-1 truncate font-display font-extrabold text-content-primary ${
+                          isChampion ? 'text-2xl sm:text-3xl' : 'text-lg'
+                        }`}
+                      >
                         {team.name}
                       </p>
                     )}
@@ -106,7 +127,9 @@ export default function Awards() {
                     )}
 
                     {award.statValue && (
-                      <p className="tabular mt-0.5 text-xs text-gold">{award.statValue}</p>
+                      <p className="tabular mt-0.5 text-sm font-bold text-gold-dark dark:text-gold-light">
+                        {award.statValue}
+                      </p>
                     )}
 
                     {!award.statValue && noteOf(award) && (

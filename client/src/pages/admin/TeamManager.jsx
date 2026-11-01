@@ -300,7 +300,7 @@ export default function TeamManager() {
               <RowAction onClick={() => openEdit(row)}>{t('common.edit')}</RowAction>
               <Link
                 to={`/admin/players?team=${row._id ?? row.id}`}
-                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-light transition hover:bg-brand/10"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-dark dark:text-brand-light transition hover:bg-brand/10"
               >
                 {t('admin.players')}
               </Link>

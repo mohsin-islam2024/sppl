@@ -59,7 +59,8 @@ export default function ForgotPassword() {
 
       <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
         <div className="w-full max-w-md">
-          <div className="card p-6 sm:p-7">
+          <div className="card relative overflow-hidden p-6 sm:p-7">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
             {sent ? (
               <div className="text-center">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand/15 text-xl">
@@ -74,7 +75,7 @@ export default function ForgotPassword() {
                 </p>
                 <Link
                   to="/login"
-                  className="mt-6 inline-block w-full rounded-pill bg-brand py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+                  className="mt-6 inline-block w-full rounded-pill bg-brand-sheen shadow-glow-brand py-3 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98]"
                 >
                   {t('nav.login')}
                 </Link>
@@ -117,7 +118,7 @@ export default function ForgotPassword() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full rounded-pill bg-brand py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+                    className="w-full rounded-pill bg-brand-sheen shadow-glow-brand py-3 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
                   >
                     {isSubmitting ? t('common.loading') : t('auth.resetTitle')}
                   </button>

@@ -86,23 +86,36 @@ export default function TeamDetail() {
       />
 
       <div className="container-page space-y-10 py-8">
-        <section className="card flex flex-wrap items-center gap-5 p-5">
-          {team?.logoUrl && (
-            <img
-              src={team.logoUrl}
-              alt={team.name}
-              width={88}
-              height={88}
-              className="h-20 w-20 object-contain"
+        <section className="card relative flex flex-wrap items-center gap-6 overflow-hidden p-6">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div
+              className="absolute -left-12 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full opacity-25 blur-3xl"
+              style={{ backgroundColor: team?.themeColor || '#1e6fd9' }}
             />
+            <div
+              className="absolute inset-x-0 top-0 h-1"
+              style={{ backgroundColor: team?.themeColor || '#1e6fd9' }}
+            />
+          </div>
+
+          {team?.logoUrl && (
+            <span className="logo-plate relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full p-3 shadow-raised">
+              <img
+                src={team.logoUrl}
+                alt={team.name}
+                width={96}
+                height={96}
+                className="h-full w-full object-contain"
+              />
+            </span>
           )}
 
-          <dl className="flex flex-wrap gap-x-8 gap-y-3">
+          <dl className="relative flex flex-wrap gap-x-10 gap-y-4">
             <div>
               <dt className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
                 {t('team.squad')}
               </dt>
-              <dd className="tabular font-display text-xl font-bold text-content-primary">
+              <dd className="tabular font-display text-2xl font-extrabold text-content-primary">
                 {toBengaliDigits(squad.length)}
               </dd>
             </div>
@@ -134,7 +147,7 @@ export default function TeamDetail() {
                 <dt className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
                   {t('team.points')}
                 </dt>
-                <dd className="tabular font-display text-xl font-bold text-gold">
+                <dd className="tabular font-display text-2xl font-extrabold text-gradient-gold">
                   {toBengaliDigits(standing.points)}
                 </dd>
               </div>
@@ -143,7 +156,7 @@ export default function TeamDetail() {
         </section>
 
         <section aria-labelledby="squad-heading">
-          <h2 id="squad-heading" className="mb-4 font-display text-xl font-bold text-content-primary">
+          <h2 id="squad-heading" className="section-title mb-4">
             {t('team.squad')}
           </h2>
 
@@ -171,7 +184,7 @@ export default function TeamDetail() {
           <section aria-labelledby="standing-heading">
             <h2
               id="standing-heading"
-              className="mb-4 font-display text-xl font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('team.standingRow')}
             </h2>
@@ -184,7 +197,7 @@ export default function TeamDetail() {
           <section aria-labelledby="results-heading">
             <h2
               id="results-heading"
-              className="mb-4 font-display text-xl font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('nav.results')}
             </h2>
@@ -200,7 +213,7 @@ export default function TeamDetail() {
           <section aria-labelledby="upcoming-heading">
             <h2
               id="upcoming-heading"
-              className="mb-4 font-display text-xl font-bold text-content-primary"
+              className="section-title mb-4"
             >
               {t('nav.fixtures')}
             </h2>
@@ -213,7 +226,7 @@ export default function TeamDetail() {
         )}
 
         <div className="text-center">
-          <Link to="/teams" className="text-sm font-semibold text-brand-light hover:underline">
+          <Link to="/teams" className="text-sm font-semibold text-brand-dark hover:underline dark:text-brand-light">
             ← {t('nav.teams')}
           </Link>
         </div>

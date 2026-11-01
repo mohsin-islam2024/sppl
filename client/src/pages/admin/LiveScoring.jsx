@@ -53,7 +53,7 @@ export default function LiveScoring() {
           action={
             <Link
               to="/admin/matches"
-              className="rounded-pill bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+              className="btn-primary"
             >
               {t('admin.matches')}
             </Link>
@@ -65,8 +65,9 @@ export default function LiveScoring() {
             <section aria-labelledby="live-heading">
               <h2
                 id="live-heading"
-                className="mb-3 font-display text-sm font-bold uppercase tracking-widest text-live"
+                className="mb-3 flex items-center gap-2.5 font-display text-sm font-bold uppercase tracking-widest text-live"
               >
+                <span className="live-dot" aria-hidden="true" />
                 {t('home.liveNow')}
               </h2>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -116,9 +117,9 @@ function MatchPicker({ match, isActive }) {
   return (
     <Link
       to={`/admin/live-scoring/${match._id}`}
-      className={`card flex flex-col p-4 transition hover:border-brand/40 ${
-        isActive ? 'border-brand/60' : ''
-      }`}
+      className={`card card-hover flex flex-col p-4 ${
+        match.status === 'LIVE' ? 'border-live/40 shadow-glow-live' : ''
+      } ${isActive ? 'border-brand/60' : ''}`}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-2xs font-semibold text-content-muted">
@@ -128,10 +129,10 @@ function MatchPicker({ match, isActive }) {
       </div>
 
       <div className="mt-3 space-y-1.5">
-        <p className="truncate text-sm font-medium text-content-primary">
+        <p className="truncate font-display text-base font-bold text-content-primary">
           {teamA?.name ?? '—'}
         </p>
-        <p className="truncate text-sm font-medium text-content-primary">
+        <p className="truncate font-display text-base font-bold text-content-primary">
           {teamB?.name ?? '—'}
         </p>
       </div>
@@ -140,7 +141,7 @@ function MatchPicker({ match, isActive }) {
         {formatDate(match.startAt, 'bn', { withYear: false, withTime: true })}
       </p>
 
-      <span className="mt-3 text-xs font-semibold text-brand-light">
+      <span className="mt-3 text-xs font-bold text-brand-dark dark:text-brand-light">
         {t('admin.openConsole')} →
       </span>
     </Link>

@@ -189,7 +189,7 @@ export default function Rules() {
                   t('awards.participationMedal'),
                 ].map((award) => (
                   <li key={award} className="flex gap-3">
-                    <span className="text-gold" aria-hidden="true">
+                    <span className="text-gold-dark dark:text-gold-light" aria-hidden="true">
                       🏆
                     </span>
                     {award}
@@ -208,7 +208,7 @@ export default function Rules() {
 function Rule({ children }) {
   return (
     <li className="flex gap-3">
-      <span className="text-gold" aria-hidden="true">
+      <span className="text-gold-dark dark:text-gold-light" aria-hidden="true">
         •
       </span>
       {children}

@@ -52,7 +52,7 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
     <div className="space-y-4">
       {/* Innings tabs */}
       {innings.length > 1 && (
-        <div role="tablist" className="flex flex-wrap gap-2 border-b border-surface-border">
+        <div role="tablist" className="flex flex-wrap gap-2">
           {innings.map((entry, index) => (
             <button
               key={entry.index ?? index}
@@ -60,14 +60,18 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
               type="button"
               aria-selected={index === activeIndex}
               onClick={() => setActiveIndex(index)}
-              className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`rounded-pill px-4 py-2 text-sm font-semibold transition ${
                 index === activeIndex
-                  ? 'border-brand text-brand-light'
-                  : 'border-transparent text-content-muted hover:text-content-primary'
+                  ? 'bg-brand-sheen text-white shadow-glow-brand'
+                  : 'border border-surface-border bg-surface-raised text-content-muted hover:text-content-primary'
               }`}
             >
               {teamNameFor(entry.battingTeamId) || t('scorecard.inningsNo', { n: index + 1 })}
-              <span className="tabular ml-2 text-xs text-content-muted">
+              <span
+                className={`tabular ml-2 text-xs ${
+                  index === activeIndex ? 'text-white/80' : 'text-content-muted'
+                }`}
+              >
                 {toBengaliDigits(entry.runs ?? 0)}/{toBengaliDigits(entry.wickets ?? 0)}
               </span>
             </button>
@@ -76,21 +80,24 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
       )}
 
       {/* Score line */}
-      <div className="card flex flex-wrap items-baseline justify-between gap-2 p-4">
-        <div>
-          <p className="font-display text-lg font-bold text-content-primary">{battingTeamName}</p>
+      <div className="card relative flex flex-wrap items-center justify-between gap-2 overflow-hidden p-5">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" />
+        <div className="relative">
+          <p className="font-display text-xl font-extrabold text-content-primary">{battingTeamName}</p>
           <p className="text-sm text-content-muted">
             {t('scorecard.overs')}: {toBengaliDigits(active.overs ?? 0)}
           </p>
         </div>
-        <p className="tabular font-display text-2xl font-bold text-gold">
+        <p className="tabular relative font-display text-4xl font-extrabold text-gradient-gold">
           {toBengaliDigits(active.runs ?? 0)}/{toBengaliDigits(active.wickets ?? 0)}
         </p>
       </div>
 
       {/* Batting */}
       <section className="card overflow-hidden">
-        <h3 className="border-b border-surface-border px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-content-secondary">
+        <h3 className="flex items-center gap-2 border-b border-surface-border bg-surface-sunken/40 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-content-secondary">
+          <span aria-hidden="true" className="h-4 w-1 rounded-pill bg-gold-sheen" />
           {t('scorecard.batting')}
         </h3>
 
@@ -110,7 +117,7 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
               {(active.batting ?? []).map((line) => (
                 <tr
                   key={String(line.player?.id)}
-                  className="border-b border-surface-border last:border-0"
+                  className="border-b border-surface-border transition-colors last:border-0 hover:bg-surface-sunken/50"
                 >
                   <td className="px-4 py-2.5">
                     <PlayerName player={line.player} />
@@ -118,7 +125,7 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
                       {dismissalText(line, t)}
                     </span>
                   </td>
-                  <td className="tabular px-2 py-2.5 text-right font-semibold text-content-primary">
+                  <td className="tabular px-2 py-2.5 text-right text-base font-extrabold text-content-primary">
                     {toBengaliDigits(line.runs ?? 0)}
                   </td>
                   <td className="tabular px-2 py-2.5 text-right text-content-secondary">
@@ -184,7 +191,8 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
 
       {/* Bowling */}
       <section className="card overflow-hidden">
-        <h3 className="border-b border-surface-border px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-content-secondary">
+        <h3 className="flex items-center gap-2 border-b border-surface-border bg-surface-sunken/40 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-content-secondary">
+          <span aria-hidden="true" className="h-4 w-1 rounded-pill bg-gold-sheen" />
           {t('scorecard.bowling')}
         </h3>
 
@@ -206,12 +214,12 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
               {(active.bowling ?? []).map((line) => (
                 <tr
                   key={String(line.player?.id)}
-                  className="border-b border-surface-border last:border-0"
+                  className="border-b border-surface-border transition-colors last:border-0 hover:bg-surface-sunken/50"
                 >
                   <td className="px-4 py-2.5">
                     <PlayerName player={line.player} />
                     {line.isBowling && (
-                      <span className="ml-1.5 text-gold" aria-label="current bowler">
+                      <span className="ml-1.5 text-gold-dark dark:text-gold-light" aria-label="current bowler">
                         •
                       </span>
                     )}
@@ -225,7 +233,13 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
                   <td className="tabular px-2 py-2.5 text-right text-content-secondary">
                     {toBengaliDigits(line.runs ?? 0)}
                   </td>
-                  <td className="tabular px-2 py-2.5 text-right font-semibold text-content-primary">
+                  <td
+                    className={`tabular px-2 py-2.5 text-right text-base font-extrabold ${
+                      (line.wickets ?? 0) > 0
+                        ? 'text-gold-dark dark:text-gold-light'
+                        : 'text-content-primary'
+                    }`}
+                  >
                     {toBengaliDigits(line.wickets ?? 0)}
                   </td>
                   <td className="tabular px-2 py-2.5 text-right text-content-secondary">
@@ -256,7 +270,7 @@ function PlayerName({ player }) {
     return (
       <Link
         to={`/players/${player.id}`}
-        className="font-medium text-content-primary hover:text-brand-light"
+        className="font-medium text-content-primary transition hover:text-brand-dark dark:hover:text-brand-light"
       >
         {name}
       </Link>

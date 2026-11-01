@@ -194,7 +194,7 @@ export default function SuperOver() {
           )}
 
           {preview && !preview.needsChoice && (
-            <p className="rounded-lg bg-brand/10 px-3.5 py-3 text-sm font-semibold text-brand-light">
+            <p className="rounded-lg bg-brand/10 px-3.5 py-3 text-sm font-semibold text-brand-dark dark:text-brand-light">
               {preview.winner
                 ? t('admin.superOverWinner', { team: preview.winner.name })
                 : t('admin.superOverSharedPoints')}

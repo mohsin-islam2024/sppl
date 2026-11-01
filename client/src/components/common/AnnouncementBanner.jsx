@@ -22,8 +22,8 @@ const TONE = {
 
 const TITLE_TONE = {
   URGENT: 'text-live-light',
-  IMPORTANT: 'text-gold',
-  NORMAL: 'text-brand-light',
+  IMPORTANT: 'text-gold-dark dark:text-gold-light',
+  NORMAL: 'text-brand-dark dark:text-brand-light',
 };
 
 export default function AnnouncementBanner({ season }) {

@@ -16,13 +16,13 @@ export default function Forbidden() {
     <>
       <SEO title="403" noIndex />
       <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
-        <p className="font-display text-6xl font-extrabold text-gold/30">403</p>
-        <h1 className="mt-4 font-display text-2xl font-bold text-content-primary">
+        <p className="text-gradient-gold font-display text-8xl font-extrabold">403</p>
+        <h1 className="mt-4 font-display text-2xl font-extrabold text-content-primary">
           {t('admin.noPermission')}
         </h1>
         <Link
           to="/"
-          className="mt-6 rounded-pill bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
+          className="mt-6 rounded-pill bg-brand-sheen shadow-glow-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98]"
         >
           {t('nav.home')}
         </Link>

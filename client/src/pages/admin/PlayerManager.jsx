@@ -268,8 +268,8 @@ export default function PlayerManager() {
             <p className="truncate font-medium text-content-primary">
               {row.jerseyName || row.fullName}
             </p>
-            {row.isCaptain && <span className="badge bg-gold/20 text-gold-dark">C</span>}
-            {row.isViceCaptain && <span className="badge bg-brand/15 text-brand-light">VC</span>}
+            {row.isCaptain && <span className="badge bg-gold/20 text-gold-dark dark:text-gold-light">C</span>}
+            {row.isViceCaptain && <span className="badge bg-brand/15 text-brand-dark dark:text-brand-light">VC</span>}
           </div>
           {row.fullName && row.fullName !== row.jerseyName && (
             <p className="truncate text-2xs text-content-muted">{row.fullName}</p>
@@ -290,7 +290,7 @@ export default function PlayerManager() {
       align: 'center',
       render: (row) => (
         <span
-          className={row.isKidsSize ? 'font-semibold text-gold-dark' : 'text-content-secondary'}
+          className={row.isKidsSize ? 'font-semibold text-gold-dark dark:text-gold-light' : 'text-content-secondary'}
         >
           {row.isKidsSize
             ? t('team.kidsSize', { size: toBengaliDigits(String(row.size).replace('y', '')) })

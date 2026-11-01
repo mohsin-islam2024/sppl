@@ -21,7 +21,7 @@ function SponsorCard({ sponsor, large, visitLabel }) {
   const body = (
     <>
       <div
-        className={`flex items-center justify-center overflow-hidden rounded-lg bg-white p-3 ${
+        className={`flex items-center justify-center overflow-hidden rounded-lg bg-white p-3 ring-1 ring-black/5 ${
           large ? 'h-32' : 'h-24'
         }`}
       >
@@ -41,12 +41,14 @@ function SponsorCard({ sponsor, large, visitLabel }) {
         </p>
       )}
       {sponsor.website && (
-        <p className="mt-1.5 text-center text-2xs font-semibold text-brand-light">{visitLabel} ↗</p>
+        <p className="mt-1.5 text-center text-2xs font-semibold text-brand-dark dark:text-brand-light">
+          {visitLabel} ↗
+        </p>
       )}
     </>
   );
 
-  const className = 'card block p-3 transition hover:border-brand/40';
+  const className = `card card-hover block p-3 ${large ? 'border-gold/30 shadow-gold' : ''}`;
 
   // A sponsor's website is typed by an admin; noopener keeps the linked site from
   // getting a handle on this page.
@@ -97,8 +99,10 @@ export default function Sponsors() {
         ) : groups.length ? (
           groups.map((group) => (
             <section key={group.tier}>
-              <h2 className="mb-4 text-2xs font-bold uppercase tracking-[0.2em] text-gold">
+              <h2 className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-gold-dark dark:text-gold-light">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-sheen" />
                 {tierLabel[group.tier]}
+                <span aria-hidden="true" className="h-px flex-1 bg-surface-border" />
               </h2>
               <div
                 className={`grid gap-4 ${

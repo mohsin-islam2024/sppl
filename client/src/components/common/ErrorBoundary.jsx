@@ -45,7 +45,7 @@ export default class ErrorBoundary extends Component {
           <button
             type="button"
             onClick={this.handleReset}
-            className="rounded-pill bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-brand"
+            className="rounded-pill bg-brand-sheen shadow-glow-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand"
           >
             আবার চেষ্টা করুন / Retry
           </button>

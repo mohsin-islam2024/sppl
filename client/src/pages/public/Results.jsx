@@ -52,7 +52,7 @@ export default function Results() {
         actions={
           <Link
             to={`/fixtures${identifier ? `?season=${identifier}` : ''}`}
-            className="rounded-pill border border-surface-border bg-surface-raised px-4 py-2 text-sm font-semibold text-content-primary transition hover:bg-surface-sunken"
+            className="btn-ghost px-4 py-2"
           >
             {t('nav.fixtures')}
           </Link>

@@ -59,7 +59,7 @@ export default function Videos() {
                 const isPlaying = playing === id && canEmbed;
 
                 return (
-                  <article key={id} className="card overflow-hidden">
+                  <article key={id} className="card card-hover overflow-hidden">
                     <div className="relative aspect-video w-full bg-surface-sunken">
                       {isPlaying ? (
                         <iframe
@@ -79,8 +79,8 @@ export default function Videos() {
                           {video.thumbnailUrl && (
                             <img src={video.thumbnailUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
                           )}
-                          <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/40">
-                            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-xl text-black">
+                          <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/20 to-transparent transition group-hover:from-black/75">
+                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold-sheen pl-1 text-xl text-navy-900 shadow-gold transition duration-300 group-hover:scale-110">
                               ▶
                             </span>
                           </span>
@@ -90,7 +90,7 @@ export default function Videos() {
                           href={video.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-content-secondary hover:text-brand-light"
+                          className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-content-secondary hover:text-brand-dark dark:hover:text-brand-light"
                         >
                           <span className="text-3xl" aria-hidden="true">
                             🎬
@@ -118,8 +118,9 @@ export default function Videos() {
                   onClick={() => {
                     setPlaying(null);
                     setPage((current) => Math.max(1, current - 1));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="rounded-pill border border-surface-border px-4 py-2 text-sm font-semibold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                  className="rounded-pill border border-surface-border bg-surface-raised px-5 py-2 text-sm font-semibold text-content-secondary transition hover:border-brand/50 hover:text-content-primary disabled:pointer-events-none disabled:opacity-40"
                 >
                   ← {t('news.newer')}
                 </button>
@@ -132,8 +133,9 @@ export default function Videos() {
                   onClick={() => {
                     setPlaying(null);
                     setPage((current) => current + 1);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="rounded-pill border border-surface-border px-4 py-2 text-sm font-semibold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                  className="rounded-pill border border-surface-border bg-surface-raised px-5 py-2 text-sm font-semibold text-content-secondary transition hover:border-brand/50 hover:text-content-primary disabled:pointer-events-none disabled:opacity-40"
                 >
                   {t('news.older')} →
                 </button>

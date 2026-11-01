@@ -40,10 +40,18 @@ export default function Dashboard() {
       <SEO title={t('admin.dashboard')} noIndex />
 
       <div className="mx-auto max-w-content">
-        <h1 className="font-display text-2xl font-bold text-content-primary">
-          {t('admin.dashboard')}
-        </h1>
-        <p className="mt-1 text-sm text-content-muted">{t('admin.dashboardSubtitle')}</p>
+        <header className="card relative overflow-hidden p-6">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
+            <div className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
+          </div>
+          <h1 className="relative font-display text-2xl font-extrabold text-content-primary sm:text-3xl">
+            {t('admin.dashboard')}
+          </h1>
+          <p className="relative mt-1.5 text-sm text-content-secondary">
+            {t('admin.dashboardSubtitle')}
+          </p>
+        </header>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label={t('admin.account')} value={profile?.name || '—'} />
@@ -56,9 +64,7 @@ export default function Dashboard() {
         </div>
 
         <div className="mt-8 card p-6">
-          <h2 className="text-sm font-semibold text-content-primary">
-            {t('admin.managementTitle')}
-          </h2>
+          <h2 className="section-title text-base sm:text-lg">{t('admin.managementTitle')}</h2>
           <p className="mt-2 text-sm text-content-muted">{t('admin.managementBody')}</p>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,10 +74,13 @@ export default function Dashboard() {
                 <Link
                   key={section.to}
                   to={section.to}
-                  className="flex items-center justify-between rounded-lg border border-surface-border bg-surface-raised px-4 py-3 text-sm font-semibold text-content-primary transition hover:border-brand/40 hover:bg-surface-sunken"
+                  className="group flex items-center justify-between rounded-lg border border-surface-border bg-surface-raised px-4 py-3.5 text-sm font-semibold text-content-primary transition hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-raised"
                 >
                   {section.label}
-                  <span className="text-brand-light" aria-hidden="true">
+                  <span
+                    className="text-gold-dark transition group-hover:translate-x-1 dark:text-gold-light"
+                    aria-hidden="true"
+                  >
                     →
                   </span>
                 </Link>
@@ -86,13 +95,14 @@ export default function Dashboard() {
 /** One statistic tile. */
 function StatCard({ label, value, highlight = false }) {
   return (
-    <div className="card p-4">
+    <div className="card relative overflow-hidden p-4">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
       <p className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
         {label}
       </p>
       <p
-        className={`mt-1.5 truncate text-lg font-bold ${
-          highlight ? 'text-gold' : 'text-content-primary'
+        className={`mt-1.5 truncate font-display text-xl font-extrabold ${
+          highlight ? 'text-gradient-gold' : 'text-content-primary'
         }`}
       >
         {typeof value === 'number' || typeof value === 'string' ? toBengaliDigits(value) : value}

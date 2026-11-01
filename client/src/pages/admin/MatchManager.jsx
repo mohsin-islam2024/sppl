@@ -249,7 +249,7 @@ export default function MatchManager() {
             {row.teamBId?.name ?? '—'}
           </p>
           {row.stage !== 'LEAGUE' && (
-            <p className="text-2xs text-gold-dark">{row.stage.replace('_', ' ')}</p>
+            <p className="text-2xs text-gold-dark dark:text-gold-light">{row.stage.replace('_', ' ')}</p>
           )}
           {row.oversPerInnings && (
             <p className="text-2xs text-content-muted">{t('admin.oversCount', { count: row.oversPerInnings })}</p>

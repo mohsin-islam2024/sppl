@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import useAuth from '../../hooks/useAuth.js';
 import SEO from '../../components/common/SEO.jsx';
+import LogoBadge from '../../components/common/LogoBadge.jsx';
 import logo from '/logos/sppl-logo.png';
 
 /**
@@ -110,7 +111,10 @@ export default function Login() {
       <div className="container-page flex min-h-[75vh] items-center justify-center py-12">
         <div className="w-full max-w-md">
           <div className="mb-8 flex flex-col items-center text-center">
-            <img src={logo} alt="" width={72} height={72} className="h-16 w-16 object-contain" />
+            <span className="relative">
+              <span aria-hidden="true" className="absolute inset-0 rounded-full bg-gold/25 blur-xl" />
+              <LogoBadge src={logo} size={72} className="relative" />
+            </span>
             <h1 className="mt-4 font-display text-2xl font-extrabold text-content-primary">
               {t('auth.loginTitle')}
             </h1>
@@ -119,7 +123,8 @@ export default function Login() {
             </p>
           </div>
 
-          <div className="card p-6 sm:p-7">
+          <div className="card relative overflow-hidden p-6 sm:p-7">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
             {formError && (
               <div
                 role="alert"
@@ -159,7 +164,7 @@ export default function Login() {
                   </label>
                   <Link
                     to="/forgot-password"
-                    className="text-xs font-medium text-brand-light hover:underline"
+                    className="text-xs font-medium text-brand-dark dark:text-brand-light hover:underline"
                   >
                     {t('auth.forgotPassword')}
                   </Link>
@@ -193,7 +198,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-pill bg-brand py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-pill bg-brand-sheen shadow-glow-brand py-3 text-sm font-semibold text-white transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? t('common.loading') : t('auth.loginTitle')}
               </button>
@@ -235,7 +240,7 @@ export default function Login() {
 
           <p className="mt-6 text-center text-sm text-content-muted">
             {t('auth.noAccount')}{' '}
-            <Link to="/register" className="font-semibold text-brand-light hover:underline">
+            <Link to="/register" className="font-semibold text-brand-dark dark:text-brand-light hover:underline">
               {t('nav.register')}
             </Link>
           </p>

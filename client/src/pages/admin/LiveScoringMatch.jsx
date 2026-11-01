@@ -300,7 +300,8 @@ export default function LiveScoringMatch() {
 
       <div className="pb-56">
         {/* Header */}
-        <header className="card mb-4 p-4">
+        <header className="card relative mb-4 overflow-hidden p-4">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate font-display text-base font-bold text-content-primary">
@@ -314,7 +315,7 @@ export default function LiveScoringMatch() {
 
           <div className="mt-4 flex items-end justify-between gap-4">
             <div>
-              <p className="tabular font-display text-3xl font-extrabold text-content-primary">
+              <p className="tabular font-display text-4xl font-extrabold text-gradient-gold">
                 {toBengaliDigits(innings.runs)}/{toBengaliDigits(innings.wickets)}
               </p>
               <p className="tabular mt-1 text-sm text-content-secondary">
@@ -326,14 +327,17 @@ export default function LiveScoringMatch() {
             </div>
 
             {match.freeHitPending && (
-              <span className="badge bg-gold/20 text-gold-dark">{t('scoring.freeHit')}</span>
+              <span className="badge animate-pulse bg-gold/20 text-gold-dark dark:text-gold-light">
+                {t('scoring.freeHit')}
+              </span>
             )}
           </div>
         </header>
 
         {/* The three crease slots */}
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <CreaseCard
+            accent
             label={t('scoring.striker')}
             name={strikerLine?.player?.jerseyName || strikerLine?.player?.fullName}
             detail={creaseDetail(strikerLine)}
@@ -346,6 +350,7 @@ export default function LiveScoringMatch() {
             onClick={() => setPicker('nonStriker')}
           />
           <CreaseCard
+            wide
             label={t('scoring.bowler')}
             name={bowlerLine?.player?.jerseyName || bowlerLine?.player?.fullName}
             detail={bowlerDetail(bowlerLine)}
@@ -400,7 +405,8 @@ export default function LiveScoringMatch() {
         )}
 
         {/* Action bar, thumb-height, always visible */}
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-surface-border bg-surface-base/95 backdrop-blur-md">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-surface-border bg-surface-base/95 shadow-[0_-16px_36px_-16px_rgb(0_0_0/0.55)] backdrop-blur-xl">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
           <div className="mx-auto max-w-3xl px-3 py-3">
             <div className="mb-3 flex items-center justify-between gap-3">
               <span className="tabular truncate text-2xs text-content-muted">
@@ -416,7 +422,7 @@ export default function LiveScoringMatch() {
                 type="button"
                 onClick={onUndo}
                 disabled={undoBall.isPending || !canScore}
-                className="shrink-0 rounded-pill border border-live/40 px-4 py-2 text-xs font-bold text-live transition hover:bg-live/10 disabled:opacity-40"
+                className="shrink-0 rounded-pill border border-live/40 px-4 py-2 text-xs font-bold text-live transition hover:bg-live/10 active:scale-95 disabled:opacity-40"
               >
                 ↺ {t('scoring.undo')}
               </button>
@@ -431,12 +437,12 @@ export default function LiveScoringMatch() {
                   disabled={!canScore || recordBall.isPending}
                   onClick={() => sendBall({ runsBat: runs })}
                   className={cn(
-                    'rounded-xl py-4 font-display text-xl font-extrabold transition disabled:opacity-40',
-                    runs === 4 && 'bg-brand text-white hover:bg-brand-dark',
-                    runs === 6 && 'bg-gold text-navy-900 hover:bg-gold-light',
+                    'rounded-xl py-4 font-display text-xl font-extrabold transition active:scale-95 disabled:opacity-40',
+                    runs === 4 && 'bg-brand-sheen text-white shadow-glow-brand hover:brightness-110',
+                    runs === 6 && 'bg-gold-sheen text-navy-900 shadow-gold hover:brightness-105',
                     runs !== 4 &&
                       runs !== 6 &&
-                      'bg-surface-raised text-content-primary hover:bg-surface-sunken',
+                      'border border-surface-border bg-surface-raised text-content-primary hover:bg-surface-sunken',
                   )}
                 >
                   {toBengaliDigits(runs)}
@@ -450,7 +456,7 @@ export default function LiveScoringMatch() {
                 type="button"
                 disabled={!canScore || recordBall.isPending}
                 onClick={() => setExtraSheet('WIDE')}
-                className="rounded-xl bg-surface-raised py-3 text-sm font-bold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                className="rounded-xl border border-surface-border bg-surface-raised py-3 text-sm font-bold text-content-secondary transition hover:bg-surface-sunken active:scale-95 disabled:opacity-40"
               >
                 {t('scoring.wide')}
               </button>
@@ -458,7 +464,7 @@ export default function LiveScoringMatch() {
                 type="button"
                 disabled={!canScore || recordBall.isPending}
                 onClick={() => setExtraSheet('NO_BALL')}
-                className="rounded-xl bg-surface-raised py-3 text-sm font-bold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                className="rounded-xl border border-surface-border bg-surface-raised py-3 text-sm font-bold text-content-secondary transition hover:bg-surface-sunken active:scale-95 disabled:opacity-40"
               >
                 {t('scoring.noBall')}
               </button>
@@ -467,7 +473,7 @@ export default function LiveScoringMatch() {
                 disabled={!canScore || recordBall.isPending}
                 onClick={() => setExtraSheet('BYE')}
 
-                className="rounded-xl bg-surface-raised py-3 text-sm font-bold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                className="rounded-xl border border-surface-border bg-surface-raised py-3 text-sm font-bold text-content-secondary transition hover:bg-surface-sunken active:scale-95 disabled:opacity-40"
               >
                 {t('scoring.bye')}
               </button>
@@ -475,7 +481,7 @@ export default function LiveScoringMatch() {
                 type="button"
                 disabled={!canScore || recordBall.isPending}
                 onClick={() => setWicketOpen(true)}
-                className="rounded-xl bg-live py-3 text-sm font-bold text-white transition hover:bg-live-dark disabled:opacity-40"
+                className="rounded-xl bg-live py-3 text-sm font-bold text-white shadow-glow-live transition hover:bg-live-dark active:scale-95 disabled:opacity-40"
               >
                 {t('scoring.wicket')}
               </button>
@@ -484,14 +490,14 @@ export default function LiveScoringMatch() {
             {pendingBall && (
               <div
                 role="alert"
-                className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-gold/15 px-3 py-2.5 text-xs font-semibold text-gold-dark"
+                className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-gold/15 px-3 py-2.5 text-xs font-semibold text-gold-dark dark:text-gold-light"
               >
                 <span>{t('scoring.ballNotConfirmed')}</span>
                 <button
                   type="button"
                   onClick={retryPendingBall}
                   disabled={recordBall.isPending}
-                  className="shrink-0 rounded-pill bg-brand px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand-dark disabled:opacity-60"
+                  className="shrink-0 rounded-pill bg-brand-sheen px-3.5 py-1.5 text-xs font-bold text-white transition hover:brightness-110 disabled:opacity-60"
                 >
                   {recordBall.isPending ? t('common.loading') : t('scoring.retryBall')}
                 </button>
@@ -657,7 +663,7 @@ export default function LiveScoringMatch() {
             setBanner({ tone: 'error', text: err?.message ?? t('scoring.endInningsFailed') });
           }
         }}
-        onClose={() => setConfirmEnd(false)}
+        onCancel={() => setConfirmEnd(false)}
       />
     </>
   );
@@ -686,18 +692,20 @@ function bowlerDetail(line) {
 }
 
 /** One tappable crease slot. */
-function CreaseCard({ label, name, detail, onClick }) {
+function CreaseCard({ label, name, detail, onClick, accent = false, wide = false }) {
   const content = (
     <>
       <p className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
         {label}
       </p>
-      <p className="mt-0.5 truncate text-sm font-bold text-content-primary">{name || '—'}</p>
+      <p className="mt-0.5 truncate font-display text-base font-extrabold text-content-primary">
+        {name || '—'}
+      </p>
       {detail && (
         <p className="tabular mt-0.5 text-xs text-content-secondary">{detail}</p>
       )}
       {onClick && (
-        <span className="mt-1 inline-block text-2xs font-semibold text-brand-light">
+        <span className="mt-1 inline-block text-2xs font-semibold text-brand-dark dark:text-brand-light">
           Change
         </span>
       )}
@@ -708,11 +716,15 @@ function CreaseCard({ label, name, detail, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="card p-4 text-left transition hover:border-brand/40"
+      className={`card card-hover min-w-0 p-3 text-left sm:p-4 ${wide ? 'col-span-2 sm:col-span-1' : ''} ${
+        accent ? 'border-gold/40' : ''
+      }`}
     >
       {content}
     </button>
   ) : (
-    <div className="card p-4">{content}</div>
+    <div className={`card min-w-0 p-3 sm:p-4 ${wide ? 'col-span-2 sm:col-span-1' : ''}`}>
+      {content}
+    </div>
   );
 }

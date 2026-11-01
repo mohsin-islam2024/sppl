@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 import useAuth from '../../hooks/useAuth.js';
 import useTheme from '../../hooks/useTheme.js';
 import LanguageToggle from '../common/LanguageToggle.jsx';
+import LogoBadge from '../common/LogoBadge.jsx';
+import logo from '/logos/sppl-logo.png';
 import PageLoader from '../common/PageLoader.jsx';
 import { ROLES, ROLE_HIERARCHY } from '@sppl/shared/constants/roles.js';
 import { cn } from '../../utils/cn.js';
@@ -94,7 +96,7 @@ export default function AdminLayout() {
 
         return (
           <div key={group.title}>
-            <h2 className="px-3 pb-2 text-2xs font-semibold uppercase tracking-widest text-content-muted">
+            <h2 className="px-3 pb-2 text-2xs font-bold uppercase tracking-[0.2em] text-content-muted">
               {group.title}
             </h2>
             <ul className="space-y-0.5">
@@ -107,7 +109,7 @@ export default function AdminLayout() {
                       cn(
                         'block rounded-lg px-3 py-2.5 text-sm font-medium transition',
                         isActive
-                          ? 'bg-brand/15 text-brand-light'
+                          ? 'bg-brand/15 text-brand-dark shadow-[inset_3px_0_0_0_rgb(245_180_0)] dark:text-brand-light'
                           : 'text-content-secondary hover:bg-surface-raised hover:text-content-primary',
                       )
                     }
@@ -126,12 +128,10 @@ export default function AdminLayout() {
   return (
     <div className="flex min-h-dvh bg-surface-base">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-surface-border bg-surface-sunken lg:flex lg:flex-col">
+      <aside className="hidden w-64 shrink-0 border-r border-surface-border bg-gradient-to-b from-surface-sunken to-surface-base lg:flex lg:flex-col">
         <div className="flex h-16 items-center gap-2 border-b border-surface-border px-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-brand-dark text-xs font-bold text-white">
-            SP
-          </span>
-          <span className="font-display text-sm font-bold uppercase tracking-wider text-content-primary">
+          <LogoBadge src={logo} size={36} />
+          <span className="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-content-primary">
             Admin
           </span>
         </div>
@@ -157,13 +157,11 @@ export default function AdminLayout() {
             className="absolute inset-0 bg-navy-950/70"
           />
 
-          <div className="relative flex h-full w-72 max-w-[85vw] flex-col border-r border-surface-border bg-surface-sunken">
+          <div className="relative flex h-full w-72 max-w-[85vw] animate-fade-in flex-col border-r border-surface-border bg-gradient-to-b from-surface-sunken to-surface-base shadow-raised">
             <div className="flex h-16 items-center justify-between border-b border-surface-border px-4">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-brand-dark text-xs font-bold text-white">
-                  SP
-                </span>
-                <span className="font-display text-sm font-bold uppercase tracking-wider text-content-primary">
+                <LogoBadge src={logo} size={36} />
+                <span className="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-content-primary">
                   Admin
                 </span>
               </div>
@@ -192,7 +190,7 @@ export default function AdminLayout() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-surface-border bg-surface-base/90 px-3 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-surface-border bg-surface-base/90 px-3 backdrop-blur-xl sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             {/* The menu button, which is the whole point of this change */}
             <button
@@ -212,9 +210,18 @@ export default function AdminLayout() {
               </svg>
             </button>
 
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-sheen text-sm font-bold text-white"
+            >
+              {(profile?.name || '?').trim().charAt(0).toUpperCase()}
+            </span>
+
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-content-primary">{profile?.name}</p>
-              <p className="truncate text-2xs uppercase tracking-wider text-gold">{role}</p>
+              <p className="truncate text-2xs font-bold uppercase tracking-wider text-gold-dark dark:text-gold-light">
+                {role}
+              </p>
             </div>
           </div>
 

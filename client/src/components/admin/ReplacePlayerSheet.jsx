@@ -33,7 +33,7 @@ function PlayerRow({ player, note, onClick }) {
         <span className="min-w-0 flex-1 truncate text-sm font-semibold text-content-primary">
           {nameOf(player)}
         </span>
-        {note && <span className="shrink-0 text-2xs font-semibold text-gold-dark">{note}</span>}
+        {note && <span className="shrink-0 text-2xs font-semibold text-gold-dark dark:text-gold-light">{note}</span>}
       </button>
     </li>
   );
@@ -201,7 +201,7 @@ export default function ReplacePlayerSheet({
 
         {step === 4 && (
           <div className="mt-4 space-y-4">
-            <p className="rounded-lg bg-brand/10 px-3.5 py-3 text-sm font-semibold text-brand-light">
+            <p className="rounded-lg bg-brand/10 px-3.5 py-3 text-sm font-semibold text-brand-dark dark:text-brand-light">
               {t('scoring.replaceConfirm', { out: nameOf(outPlayer), in: nameOf(inPlayer) })}
             </p>
             {statusNote(outPlayer) && (
@@ -215,7 +215,7 @@ export default function ReplacePlayerSheet({
               type="button"
               onClick={submit}
               disabled={substitute.isPending}
-              className="w-full rounded-pill bg-brand px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-dark disabled:opacity-60"
+              className="w-full rounded-pill bg-brand-sheen shadow-glow-brand px-4 py-3 text-sm font-bold text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
             >
               {substitute.isPending ? t('common.loading') : t('scoring.replaceSubmit')}
             </button>
@@ -232,7 +232,7 @@ export default function ReplacePlayerSheet({
           <button
             type="button"
             onClick={back}
-            className="mt-4 text-xs font-semibold text-brand-light hover:underline"
+            className="mt-4 text-xs font-semibold text-brand-dark dark:text-brand-light hover:underline"
           >
             ← {t('scoring.replaceBack')}
           </button>

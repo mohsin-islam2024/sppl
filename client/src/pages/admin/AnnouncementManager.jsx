@@ -52,7 +52,7 @@ export default function AnnouncementManager() {
   };
   const priorityTone = {
     NORMAL: 'badge-completed',
-    IMPORTANT: 'bg-gold/15 text-gold',
+    IMPORTANT: 'bg-gold/15 text-gold-dark dark:text-gold-light',
     URGENT: 'bg-live/15 text-live-light',
   };
 

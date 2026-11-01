@@ -120,7 +120,7 @@ export default function Players() {
               onClick={() =>
                 setSearchParams(identifier ? { season: identifier } : {}, { replace: true })
               }
-              className="font-semibold text-brand-light hover:underline"
+              className="font-semibold text-brand-dark dark:text-brand-light hover:underline"
             >
               {t('players.clearFilters')}
             </button>
@@ -152,7 +152,7 @@ export default function Players() {
         )}
 
         <div className="mt-8 text-center">
-          <Link to="/stats" className="text-sm font-semibold text-brand-light hover:underline">
+          <Link to="/stats" className="text-sm font-semibold text-brand-dark dark:text-brand-light hover:underline">
             {t('players.viewLeaderboards')} →
           </Link>
         </div>

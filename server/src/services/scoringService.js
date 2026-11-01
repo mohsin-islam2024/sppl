@@ -448,14 +448,24 @@ export async function undoLastBall({ matchId, innings: requestedInnings }) {
   // all over again. Put them back, exactly as they were for that ball.
   const remaining = await Ball.countDocuments({ matchId: match._id, innings: inningsIndex });
   if (remaining === 0) {
-    const rebuilt = match.innings[inningsIndex];
-    applyCreaseSelection(rebuilt.batting, {
+    applyCreaseSelection(match.innings[inningsIndex].batting, {
       strikerId: lastBall.batterId,
       nonStrikerId: lastBall.nonStrikerId,
     });
-    for (const line of rebuilt.bowling ?? []) {
-      line.isBowling = String(line.playerId) === String(lastBall.bowlerId);
-    }
+  }
+
+  // The bowler is always whoever bowled the delivery that was just taken back, because
+  // an undo returns to the moment before that ball and that bowler was the one chosen
+  // for it. This holds for a ball in the middle of an over, the first ball of an over
+  // (including a wide or a no-ball bowled first) and the first ball of the innings.
+  //
+  // It has to be set explicitly. Replaying the innings marks EVERY bowler who delivered
+  // a ball as "is bowling" and, unlike recording a live ball, never clears the marker
+  // when an over ends. After an undo in the middle of an over the bowlers of the earlier
+  // overs were therefore still marked, and the console picked the first of them in squad
+  // order: the previous over's bowler appeared in place of the current one.
+  for (const line of match.innings[inningsIndex].bowling ?? []) {
+    line.isBowling = String(line.playerId) === String(lastBall.bowlerId);
   }
 
   match.ballSequence = Math.max(0, match.ballSequence - 1);

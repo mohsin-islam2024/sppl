@@ -33,8 +33,12 @@ export default function PageHeader({
   const showPendingNotice = !isArchived && season && !hasSchedule && season.status === 'UPCOMING';
 
   return (
-    <header className="border-b border-surface-border bg-surface-sunken">
-      <div className="container-page py-6 sm:py-8">
+    <header className="relative overflow-hidden border-b border-surface-border bg-surface-sunken/60">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-20 -top-28 h-64 w-64 rounded-full bg-brand/15 blur-3xl" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-hairline-gold" />
+      </div>
+      <div className="container-page relative py-7 sm:py-9">
         {breadcrumb && (
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-content-muted">
@@ -42,7 +46,7 @@ export default function PageHeader({
                 <li key={crumb.label} className="flex items-center gap-1.5">
                   {index > 0 && <span aria-hidden="true">/</span>}
                   {crumb.to ? (
-                    <Link to={crumb.to} className="hover:text-brand-light">
+                    <Link to={crumb.to} className="hover:text-brand-dark dark:hover:text-brand-light">
                       {crumb.label}
                     </Link>
                   ) : (
@@ -57,11 +61,12 @@ export default function PageHeader({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-2xl font-extrabold text-content-primary sm:text-3xl">
+              <span aria-hidden="true" className="h-8 w-1.5 rounded-pill bg-gold-sheen" />
+              <h1 className="font-display text-2xl font-extrabold text-content-primary sm:text-4xl">
                 {title}
               </h1>
               {season && (
-                <span className="badge bg-brand/15 text-brand-light">
+                <span className="badge bg-brand/15 text-brand-dark dark:text-brand-light">
                   {season.shortName} {toBengaliDigits(season.seasonNo)} · {toBengaliDigits(season.year)}
                 </span>
               )}
@@ -91,7 +96,9 @@ export default function PageHeader({
 
         {showPendingNotice && (
           <div className="mt-5 flex flex-wrap items-center gap-3 rounded-lg border border-gold/30 bg-gold/10 px-3.5 py-3">
-            <span className="badge bg-gold/20 text-gold-dark">{t('season.upcomingBadge')}</span>
+            <span className="badge bg-gold/20 text-gold-dark dark:text-gold-light">
+              {t('season.upcomingBadge')}
+            </span>
             <p className="text-sm text-content-secondary">
               {t('season.noDatesNotice', { season: `${season.shortName} ${toBengaliDigits(season.seasonNo)}` })}
             </p>

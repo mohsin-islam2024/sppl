@@ -73,7 +73,7 @@ export default function SponsorManager() {
       key: 'tier',
       label: t('admin.tier'),
       align: 'center',
-      render: (row) => <span className="badge bg-brand/15 text-brand-light">{tierLabel[row.tier] ?? row.tier}</span>,
+      render: (row) => <span className="badge bg-brand/15 text-brand-dark dark:text-brand-light">{tierLabel[row.tier] ?? row.tier}</span>,
     },
     {
       key: 'active',

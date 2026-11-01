@@ -53,18 +53,20 @@ export default function News() {
                 <Link
                   key={item._id ?? item.id}
                   to={`/news/${item.slug}`}
-                  className="card group flex flex-col overflow-hidden transition hover:border-brand/40"
+                  className="card card-hover group flex flex-col overflow-hidden"
                 >
                   {item.coverUrl ? (
-                    <img
-                      src={item.coverUrl}
-                      alt=""
-                      loading="lazy"
-                      className="aspect-video w-full object-cover"
-                    />
+                    <div className="overflow-hidden">
+                      <img
+                        src={item.coverUrl}
+                        alt=""
+                        loading="lazy"
+                        className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
                   ) : (
                     <div
-                      className="flex aspect-video w-full items-center justify-center bg-surface-sunken text-3xl"
+                      className="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-brand/25 via-surface-sunken to-gold/15 text-4xl"
                       aria-hidden="true"
                     >
                       🏏
@@ -72,17 +74,19 @@ export default function News() {
                   )}
                   <div className="flex flex-1 flex-col p-4">
                     {item.publishedAt && (
-                      <p className="text-2xs font-semibold uppercase tracking-widest text-content-muted">
+                      <p className="text-2xs font-bold uppercase tracking-widest text-gold-dark dark:text-gold-light">
                         {formatDate(item.publishedAt, lang)}
                       </p>
                     )}
-                    <h2 className="mt-1.5 font-display text-base font-bold text-content-primary group-hover:text-brand-light">
+                    <h2 className="mt-1.5 font-display text-lg font-extrabold leading-snug text-content-primary transition group-hover:text-brand-dark dark:group-hover:text-brand-light">
                       {pick(item, 'title')}
                     </h2>
                     {pick(item, 'excerpt') && (
                       <p className="mt-2 line-clamp-3 text-sm text-content-secondary">{pick(item, 'excerpt')}</p>
                     )}
-                    <span className="mt-3 text-sm font-semibold text-brand-light">{t('news.readMore')} →</span>
+                    <span className="mt-3 text-sm font-semibold text-brand-dark dark:text-brand-light">
+                      {t('news.readMore')} →
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -93,8 +97,11 @@ export default function News() {
                 <button
                   type="button"
                   disabled={!meta.hasPrev}
-                  onClick={() => setPage((current) => Math.max(1, current - 1))}
-                  className="rounded-pill border border-surface-border px-4 py-2 text-sm font-semibold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                  onClick={() => {
+                    setPage((current) => Math.max(1, current - 1));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="rounded-pill border border-surface-border bg-surface-raised px-5 py-2 text-sm font-semibold text-content-secondary transition hover:border-brand/50 hover:text-content-primary disabled:pointer-events-none disabled:opacity-40"
                 >
                   ← {t('news.newer')}
                 </button>
@@ -104,8 +111,11 @@ export default function News() {
                 <button
                   type="button"
                   disabled={!meta.hasNext}
-                  onClick={() => setPage((current) => current + 1)}
-                  className="rounded-pill border border-surface-border px-4 py-2 text-sm font-semibold text-content-secondary transition hover:bg-surface-sunken disabled:opacity-40"
+                  onClick={() => {
+                    setPage((current) => current + 1);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="rounded-pill border border-surface-border bg-surface-raised px-5 py-2 text-sm font-semibold text-content-secondary transition hover:border-brand/50 hover:text-content-primary disabled:pointer-events-none disabled:opacity-40"
                 >
                   {t('news.older')} →
                 </button>

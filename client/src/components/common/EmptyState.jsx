@@ -49,15 +49,16 @@ export default function EmptyState({
   const content = preset[variant] ?? preset.default;
 
   return (
-    <div className="card flex flex-col items-center px-6 py-12 text-center">
+    <div className="card relative flex flex-col items-center overflow-hidden px-6 py-14 text-center">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-hairline-gold" />
       <span
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-sunken text-xl text-content-muted"
+        className="flex h-16 w-16 items-center justify-center rounded-full bg-gold/10 text-3xl ring-1 ring-gold/25"
         aria-hidden="true"
       >
         {icon ?? '🏏'}
       </span>
 
-      <h2 className="mt-4 font-display text-base font-bold text-content-primary">
+      <h2 className="mt-5 font-display text-lg font-extrabold text-content-primary">
         {title ?? content.title}
       </h2>
       <p className="mt-2 max-w-prose text-sm text-content-muted">

@@ -71,11 +71,17 @@ export default function PointsTable({ table = [], compact = false, highlightTop 
                 key={row.teamId}
                 className={isQualifying(row.position) ? 'bg-gold/[0.06]' : undefined}
               >
-                <td className="text-center">
+                <td
+                  className={`text-center ${
+                    isQualifying(row.position) ? 'border-l-[3px] border-l-gold' : ''
+                  }`}
+                >
                   <span
                     className={
                       isQualifying(row.position)
-                        ? 'inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 text-2xs font-bold text-gold-dark'
+                        ? row.position === 1
+                          ? 'inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold-sheen text-2xs font-bold text-navy-900 shadow-gold'
+                          : 'inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold/20 text-2xs font-bold text-gold-dark dark:text-gold-light'
                         : 'text-xs font-semibold text-content-muted'
                     }
                   >
@@ -89,14 +95,14 @@ export default function PointsTable({ table = [], compact = false, highlightTop 
                       <img
                         src={row.team.logoUrl}
                         alt=""
-                        width={24}
-                        height={24}
+                        width={32}
+                        height={32}
                         loading="lazy"
-                        className="h-6 w-6 shrink-0 rounded object-contain"
+                        className="logo-plate h-8 w-8 shrink-0 rounded-full object-contain p-0.5"
                       />
                     ) : (
                       <span
-                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-2xs font-bold text-white"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-2xs font-bold text-white"
                         style={{ backgroundColor: row.team?.themeColor || '#1e6fd9' }}
                         aria-hidden="true"
                       >
@@ -105,7 +111,7 @@ export default function PointsTable({ table = [], compact = false, highlightTop 
                     )}
                     <Link
                       to={`/teams/${row.team?.slug ?? ''}`}
-                      className="truncate font-medium text-content-primary hover:text-brand-light"
+                      className="truncate font-semibold text-content-primary hover:text-brand-dark dark:hover:text-brand-light"
                     >
                       {row.team?.name ?? t('table.unknownTeam')}
                     </Link>
@@ -122,8 +128,10 @@ export default function PointsTable({ table = [], compact = false, highlightTop 
                   </>
                 )}
 
-                <td className="tabular text-center font-bold text-content-primary">
-                  {toBengaliDigits(row.points)}
+                <td className="tabular text-center">
+                  <span className="inline-flex min-w-[2rem] items-center justify-center rounded-pill bg-brand/15 px-2.5 py-0.5 font-extrabold text-content-primary">
+                    {toBengaliDigits(row.points)}
+                  </span>
                 </td>
 
                 <td className="tabular text-right">
@@ -177,7 +185,7 @@ function FormStrip({ form = [] }) {
   const config = {
     W: { className: 'bg-win/20 text-win', label: t('table.formWin') },
     L: { className: 'bg-live/20 text-live', label: t('table.formLoss') },
-    T: { className: 'bg-brand/20 text-brand-light', label: t('table.formTie') },
+    T: { className: 'bg-brand/20 text-brand-dark dark:text-brand-light', label: t('table.formTie') },
     NR: { className: 'bg-content-muted/20 text-content-muted', label: t('table.formNoResult') },
   };
 
@@ -188,7 +196,7 @@ function FormStrip({ form = [] }) {
         return (
           <span
             key={`${entry}-${index}`}
-            className={`inline-flex h-5 w-5 items-center justify-center rounded text-2xs font-bold ${style.className}`}
+            className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-2xs font-bold ${style.className}`}
           >
             <span aria-hidden="true">{entry}</span>
             <span className="sr-only">{style.label}</span>
