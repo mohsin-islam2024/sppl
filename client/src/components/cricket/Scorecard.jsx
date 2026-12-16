@@ -101,7 +101,7 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
           {t('scorecard.batting')}
         </h3>
 
-        <div className="overflow-x-auto">
+        {/* <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
               <tr className="border-b border-surface-border text-2xs uppercase tracking-wider text-content-muted">
@@ -146,7 +146,70 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
               ))}
             </tbody>
           </table>
-        </div>
+        </div> */}
+
+        <div className="w-full">
+  <table className="w-full table-fixed text-xs sm:table-auto sm:text-sm">
+    <thead>
+      <tr className="border-b border-surface-border text-[10px] uppercase tracking-wider text-content-muted sm:text-2xs">
+        {/* ব্যাটারের কলামকে সবচেয়ে বেশি জায়গা (৪২%) দেওয়া হয়েছে */}
+        <th className="w-[42%] px-2 py-2 text-left font-semibold sm:w-auto sm:px-4">
+          {t('scorecard.batter')}
+        </th>
+        <th className="w-[11%] px-1 py-2 text-right font-semibold sm:w-auto sm:px-2">
+          {t('scorecard.runsShort')}
+        </th>
+        <th className="w-[11%] px-1 py-2 text-right font-semibold sm:w-auto sm:px-2">
+          {t('scorecard.ballsShort')}
+        </th>
+        <th className="w-[10%] px-1 py-2 text-right font-semibold sm:w-auto sm:px-2">
+          {t('scorecard.foursShort')}
+        </th>
+        <th className="w-[10%] px-1 py-2 text-right font-semibold sm:w-auto sm:px-2">
+          {t('scorecard.sixesShort')}
+        </th>
+        <th className="w-[16%] px-2 py-2 text-right font-semibold sm:w-auto sm:px-4">
+          {t('scorecard.srShort')}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {(active.batting ?? []).map((line) => (
+        <tr
+          key={String(line.player?.id)}
+          className="border-b border-surface-border transition-colors last:border-0 hover:bg-surface-sunken/50"
+        >
+          <td className="px-2 py-2 align-top sm:px-4 sm:py-2.5">
+            <div className="truncate font-medium">
+              <PlayerName player={line.player} />
+            </div>
+            <span className="mt-0.5 block text-[11px] leading-tight text-content-muted sm:text-xs">
+              {dismissalText(line, t)}
+            </span>
+          </td>
+          <td className="tabular px-1 py-2 text-right align-top text-sm font-extrabold text-content-primary sm:px-2 sm:py-2.5 sm:text-base">
+            {toBengaliDigits(line.runs ?? 0)}
+          </td>
+          <td className="tabular px-1 py-2 text-right align-top text-content-secondary sm:px-2 sm:py-2.5">
+            {toBengaliDigits(line.balls ?? 0)}
+          </td>
+          <td className="tabular px-1 py-2 text-right align-top text-content-secondary sm:px-2 sm:py-2.5">
+            {toBengaliDigits(line.fours ?? 0)}
+          </td>
+          <td className="tabular px-1 py-2 text-right align-top text-content-secondary sm:px-2 sm:py-2.5">
+            {toBengaliDigits(line.sixes ?? 0)}
+          </td>
+          <td className="tabular px-2 py-2 text-right align-top text-content-secondary sm:px-4 sm:py-2.5">
+            {line.strikeRate === null || line.strikeRate === undefined
+              ? '—'
+              : toBengaliDigits(line.strikeRate)}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
 
         {/* Extras + total */}
         <div className="space-y-1 border-t border-surface-border px-4 py-3 text-sm">
@@ -190,7 +253,7 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
       </section>
 
       {/* Bowling */}
-      <section className="card overflow-hidden">
+      {/* <section className="card overflow-hidden">
         <h3 className="flex items-center gap-2 border-b border-surface-border bg-surface-sunken/40 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-content-secondary">
           <span aria-hidden="true" className="h-4 w-1 rounded-pill bg-gold-sheen" />
           {t('scorecard.bowling')}
@@ -258,7 +321,102 @@ export default function Scorecard({ scorecard, teamA = null, teamB = null, lang 
             </tbody>
           </table>
         </div>
-      </section>
+      </section> */}
+      {/* Bowling */}
+<section className="card overflow-hidden">
+  <h3 className="flex items-center gap-2 border-b border-surface-border bg-surface-sunken/40 px-3 py-2.5 font-display text-sm font-bold uppercase tracking-wider text-content-secondary sm:px-4 sm:py-3">
+    <span aria-hidden="true" className="h-4 w-1 rounded-pill bg-gold-sheen" />
+    {t('scorecard.bowling')}
+  </h3>
+
+  <div className="w-full">
+    <table className="w-full table-fixed text-xs sm:table-auto sm:text-sm">
+      <thead>
+        <tr className="border-b border-surface-border text-[10px] uppercase tracking-wider text-content-muted sm:text-2xs">
+          {/* বোলারের নামের জন্য ৩৪% জায়গা, বাকি ৬৬% ৭টি সংখ্যার কলামের জন্য */}
+          <th className="w-[34%] px-2 py-2 text-left font-semibold sm:w-auto sm:px-4">
+            {t('scorecard.bowler')}
+          </th>
+          <th className="w-[9%] px-0.5 py-2 text-right font-semibold sm:w-auto sm:px-2">
+            {t('scorecard.oversShort')}
+          </th>
+          <th className="w-[8%] px-0.5 py-2 text-right font-semibold sm:w-auto sm:px-2">
+            {t('scorecard.maidensShort')}
+          </th>
+          <th className="w-[9%] px-0.5 py-2 text-right font-semibold sm:w-auto sm:px-2">
+            {t('scorecard.runsShort')}
+          </th>
+          <th className="w-[9%] px-0.5 py-2 text-right font-semibold sm:w-auto sm:px-2">
+            {t('scorecard.wicketsShort')}
+          </th>
+          <th className="w-[8%] px-0.5 py-2 text-right font-semibold sm:w-auto sm:px-2">
+            {t('scorecard.widesShort')}
+          </th>
+          <th className="w-[8%] px-0.5 py-2 text-right font-semibold sm:w-auto sm:px-2">
+            {t('scorecard.noBallsShort')}
+          </th>
+          <th className="w-[15%] px-2 py-2 text-right font-semibold sm:w-auto sm:px-4">
+            {t('scorecard.economyShort')}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {(active.bowling ?? []).map((line) => (
+          <tr
+            key={String(line.player?.id)}
+            className="border-b border-surface-border transition-colors last:border-0 hover:bg-surface-sunken/50"
+          >
+            <td className="px-2 py-2 sm:px-4 sm:py-2.5">
+              <div className="flex items-center">
+                <span className="truncate font-medium">
+                  <PlayerName player={line.player} />
+                </span>
+                {line.isBowling && (
+                  <span
+                    className="ml-1 shrink-0 text-gold-dark dark:text-gold-light"
+                    aria-label="current bowler"
+                  >
+                    •
+                  </span>
+                )}
+              </div>
+            </td>
+            <td className="tabular px-0.5 py-2 text-right text-content-secondary sm:px-2 sm:py-2.5">
+              {toBengaliDigits(line.overs ?? 0)}
+            </td>
+            <td className="tabular px-0.5 py-2 text-right text-content-secondary sm:px-2 sm:py-2.5">
+              {toBengaliDigits(line.maidens ?? 0)}
+            </td>
+            <td className="tabular px-0.5 py-2 text-right text-content-secondary sm:px-2 sm:py-2.5">
+              {toBengaliDigits(line.runs ?? 0)}
+            </td>
+            <td
+              className={`tabular px-0.5 py-2 text-right text-sm font-extrabold sm:px-2 sm:py-2.5 sm:text-base ${
+                (line.wickets ?? 0) > 0
+                  ? 'text-gold-dark dark:text-gold-light'
+                  : 'text-content-primary'
+              }`}
+            >
+              {toBengaliDigits(line.wickets ?? 0)}
+            </td>
+            <td className="tabular px-0.5 py-2 text-right text-content-secondary sm:px-2 sm:py-2.5">
+              {toBengaliDigits(line.wides ?? 0)}
+            </td>
+            <td className="tabular px-0.5 py-2 text-right text-content-secondary sm:px-2 sm:py-2.5">
+              {toBengaliDigits(line.noBalls ?? 0)}
+            </td>
+            <td className="tabular px-2 py-2 text-right text-content-secondary sm:px-4 sm:py-2.5">
+              {line.economy === null || line.economy === undefined
+                ? '—'
+                : toBengaliDigits(line.economy)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
     </div>
   );
 }
